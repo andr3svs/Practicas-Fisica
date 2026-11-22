@@ -1,0 +1,166 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{babel}
+\babelprovide[import,main]{spanish}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage[output-decimal-marker={,}]{siunitx}
+\usepackage{float}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\title{Experimento de Franck Hertz}
+\author{Andrés Vinuesa Espinosa \and Miguel Ángel Montero Gómez}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Se ha realizado el experimento de Franck--Hertz con neón para estudiar la
+cuantización de sus niveles electrónicos. Mediante curvas de corriente frente
+al voltaje de aceleración, se verificó que las separaciones entre máximos
+consecutivos son compatibles con las energías de excitación teóricas próximas
+a \SIrange{16.61}{16.71}{eV} y a \SIrange{18.38}{18.72}{eV}. Las
+discrepancias observadas, del orden de \SI{1}{eV}, se atribuyen a la resolución
+del instrumento y a la distribución de velocidades del haz. Los resultados
+confirman el carácter cuantizado de las excitaciones del neón y muestran que
+los mínimos no nulos pueden explicarse por colisiones elásticas y electrones
+que conservan parte de su energía.
+\end{abstract}
+
+\section{Fundamento teórico}
+
+Este experimento busca recrear el realizado por Franck y Hertz en 1914, que
+permitió demostrar la existencia de niveles de energía cuantizados en los
+átomos. Para ello se dispone de un tubo de neón formado por un filamento, una
+rejilla colectora $R$ y un ánodo $P$. Suponiendo la existencia de estados
+estacionarios de energía, cada partícula posee una energía del orden de
+$\sim\frac{1}{40}\,\text{eV}$. Además, no es posible que se exciten mediante
+choques térmicos.
+
+Para lograr la excitación se hacen pasar electrones por el tubo. Los electrones
+son emitidos térmicamente por el cátodo y se aceleran aplicando una diferencia
+de potencial determinada. Si esta es pequeña, los electrones no tendrán
+suficiente energía para alcanzar el ánodo $P$, ya que la diferencia de
+potencial entre $R$ y $P$ es mayor que su energía cinética.
+
+Conforme aumenta $V$, más electrones llegan a $P$. Sin embargo, a partir de un
+cierto valor del voltaje, próximo a \SI{16.6}{eV}, los electrones excitan a los
+átomos de neón y pierden su energía cinética, por lo que no alcanzan el ánodo.
+Así se observa una caída brusca en la corriente. Esta seguirá creciendo hasta
+que vuelvan a aparecer nuevas caídas en múltiplos enteros de este valor, ya que
+algunos electrones pueden excitar varios átomos de neón y otros no. De esta
+manera puede observarse la cuantización de los niveles de energía del átomo de
+neón.
+
+El ánodo $P$ tiene un pequeño potencial de frenado entre \SIrange{0}{6}{V}.
+Este evita que los electrones que han colisionado cerca de $R$ sean recolectados
+y reduce así los efectos parásitos.
+
+\section{Metodología}
+
+\subsection{Instrumentación}
+La experiencia de Franck--Hertz con neón se realiza de forma automática mediante un software que permite elegir los potenciales de entrada y realiza un barrido de corrientes conforme aumenta el potencial de aceleración.
+El software permite elegir el potencial de frenado, y los potenciales de entrada $U_H$, $U_2$ y $U_3$. El software genera un archivo con la gráfica obtenida, y un archivo de datos con los valores de corriente y voltaje obtenidos experimentalmente.
+Como el fabricante no proporciona ningún tipo de incertidumbre, y estimarla mediante la corriente y el potencial no resulta trivial, ya que la fuente puede tener incertidumbres diferentes,
+según el rango de voltaje, se ha decidido tomar la incertidumbre propuesta por \cite{franckhertz2026} de 1eV. Para un dispositivo similar al nuestro.
+Por límitaciones técnicas esta incertidumbre tiene un valor más bien cualitativo, y no se puede considerar una incertidumbre estadística, por lo que no se ha realizado un análisis de propagación de errores.
+
+\section{Resultados}
+
+\begin{figure}[H]
+    \includegraphics[width=0.8\textwidth]{5.4.png} 
+    \centering
+    \caption{Gráfica de la corriente en función del voltaje de aceleración.}
+    \label{fig:grafica-5.4}
+\end{figure}
+\begin{figure}[H]
+    \includegraphics[width=0.8\textwidth]{5.4 u4.png}
+    \centering
+    \caption{Gráfica de la corriente en función del voltaje de aceleración.}
+    \label{fig:grafica-5.4-2}
+\end{figure}
+
+En primer lugar, se puede observar que ambas figuras presentan una distancia entre máximos correspondiente con los
+valores obtenidos teóricamente de 16,61 y 16,71 eV, y
+otro conjunto entre 18,38 y 18,72 eV para la primera energía de excitación en el neón. Se observa una sutil discrepancia respecto a estos valores, del orden de $\approx\SI{1}{eV}$, que puede deberse a la resolución del instrumento;
+en \cite{franckhertz2026} determinan que un dispositivo similar al utilizado en este experimento, de la marca
+PHYWE, tiene una resolución de \SI{1}{eV}, por lo que se puede considerar que los resultados obtenidos son consistentes con la teoría.
+
+A continuación se analiza por qué no todos los mínimos observados son nulos.
+En las figuras~\ref{fig:grafica-5.4} y~\ref{fig:grafica-5.4-2} puede verse
+cómo, conforme aumenta el voltaje de aceleración, aparecen mínimos no nulos a
+pesar de mantenerse el potencial de frenado. Esto indica que existen electrones
+que no han sido frenados y conservan parte de su energía.
+
+El fenómeno se explica por la distribución de velocidades de los electrones,
+que en el caso del neón no se corresponde necesariamente con una distribución
+de Maxwell--Boltzmann. En el estudio de Lovisetti et al., obtenido mediante
+métodos de Montecarlo, se muestra una distribución con una cola de electrones
+que conserva energía suficiente para superar parcialmente el potencial de
+frenado~\cite{franckhertz2026}. Por ello no es correcto considerar el haz como
+un conjunto de partículas aisladas que salen todas a la misma velocidad. Se
+trata de un enjambre de electrones con distintas velocidades y secciones
+eficaces.
+
+Esta distribución hace que a voltajes altos exista un número no despreciable de
+electrones que chocan de forma elástica y conservan su energía. Por tanto, no
+son frenados completamente por el potencial retardador. La naturaleza
+distributiva del haz explica que se obtengan valores próximos a las energías de
+excitación, pero no idénticos, ya que lo que se mide experimentalmente es un
+promedio de los procesos de excitación.
+
+De manera similar, procederemos a hablar de cuántos estados de excitación se pueden observar en el experimento. Según \cite{NIST_ASD}, en el caso del neón, se pueden observar varios estados de excitación;
+los que observamos aquí corresponden al primero, ya que el neón sigue teniendo 10 electrones pero uno de ellos pasa a 3s o 3p dependiendo de la energía de la colisión.
+El neón posee estados de ionización a 21,56 eV y 40,96 eV, que no se observan en el experimento.
+Estos potenciales entran dentro del rango que manejamos en el experimento, pero sin embargo no parecemos encontrar un mínimo correspondiente a este.
+Esta ausencia se debe a que la sección eficaz de colisión para estas ionizaciones es mucho menor que la de los estados excitados \cite{lxcat_team2011};
+por ello dominan en el experimento los dos estados con energía de excitación más baja, y solo podemos observar el promedio de estos; esto no indica que podamos descartar
+que ocurran excitaciones del segundo estado, físicamente posibles, sino que estas son tan poco frecuentes que no son significativas estadísticamente hablando.
+
+Por último, discutiremos por qué no se usa hidrógeno en esta práctica, y se debe a dos razones principales.
+La primera es que el hidrógeno es un gas muy reactivo y, por ende, peligroso de manejar,
+y la segunda es que el hidrógeno se encuentra en forma molecular, lo que plantea los siguientes problemas:
+\begin{enumerate}
+    \item Es posible excitar el hidrógeno molecular y disociarlo, generando dos
+    sustancias diferentes en el experimento, con energías de ionización
+    distintas, lo que oscurece las medidas.
+
+    \item La estructura diatómica permite modos de excitación relacionados con
+    la rotación y la vibración del sistema, que no existen en un gas
+    monoatómico. Esto dificulta medir el estado electrónico de excitación, ya
+    que el número de colisiones inelásticas es mayor~\cite{TRINITI2026} y la
+    señal electrónica puede quedar oscurecida por las excitaciones
+    rotacionales.
+\end{enumerate}
+
+\section{Conclusiones}
+
+Las curvas de corriente obtenidas confirman la naturaleza cuantizada de las
+energías de excitación del neón. Las separaciones observadas entre máximos son
+compatibles con las configuraciones $2p^5\,3s$ y $2p^5\,3p$, próximas a los
+valores teóricos comprendidos entre \SIrange{16.61}{16.71}{eV} y
+\SIrange{18.38}{18.72}{eV}. Las diferencias experimentales son del orden de
+\SI{1}{eV} y pueden atribuirse a la resolución del instrumento, a la
+distribución energética del haz de electrones y a la superposición de distintos
+procesos de colisión.
+
+Los mínimos no nulos no invalidan el comportamiento observado: indican que una
+fracción de electrones conserva parte de su energía mediante colisiones
+elásticas o debido a la distribución de velocidades del haz. Tampoco se han
+observado los estados de ionización a \SI{21.56}{eV} y \SI{40.96}{eV},
+probablemente porque sus secciones eficaces son menores que las de las
+excitaciones dominantes.
+
+En conjunto, los resultados son cualitativamente consistentes con el experimento de Franck--Hertz y muestran que el neón permite identificar las excitaciones electrónicas más probables, aunque no permite resolver por separado todos los estados debido a las limitaciones experimentales.
+
+\bibliographystyle{unsrt}
+\bibliography{biblio}
+
+\end{document}

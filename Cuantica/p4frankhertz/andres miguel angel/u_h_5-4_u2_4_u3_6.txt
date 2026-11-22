@@ -1,0 +1,9 @@
+tipo	U1[V]	IA[nA]
+máximo	12,79	1,73
+mínimo	16,31	0,17
+máximo	29,10	6,14
+mínimo	33,82	1,11
+máximo	46,30	15,34
+mínimo	52,50	7,55
+máximo	65,12	28,65
+mínimo	71,01	24,37

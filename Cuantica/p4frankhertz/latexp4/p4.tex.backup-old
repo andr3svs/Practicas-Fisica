@@ -1,0 +1,334 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{babel}
+\babelprovide[import,main]{spanish}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=1.5cm,top=1.2cm,bottom=1.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{float}
+\usepackage{microtype}
+\usepackage{mathpazo}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true, citecolor=blue, linkcolor=blue, urlcolor=blue]{hyperref}
+\setstretch{1.15}
+
+\bibliographystyle{unsrt}
+\setcounter{secnumdepth}{3}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\headheight}{14pt}
+\setlength{\footskip}{14pt}
+
+\begin{document}
+
+\title{Título del experimento}
+\author{Andrés Vinuesa Espinosa \and Miguel Ángel Montero Gómez}
+\maketitle
+
+\begin{abstract}
+Resumen breve del experimento: objetivo, metodología y resultados principales.
+\end{abstract}
+
+\section{Fundamento teórico}
+Explicar aquí los principios físicos necesarios para el experimento.
+
+\section{Metodología}
+\subsection{Instrumentación}
+Describir el montaje experimental y los instrumentos utilizados.
+
+\subsection{Procedimiento}
+Describir las medidas realizadas y el procedimiento seguido.
+
+\section{Resultados}
+Presentar los datos experimentales y las gráficas.
+
+\begin{figure}[H]
+    \centering
+    % \includegraphics[width=0.75\textwidth]{nombre_grafica.png}
+    \caption{Pie de figura.}
+    \label{fig:nombre_grafica}
+\end{figure}
+
+\section{Discusión}
+Interpretar los resultados, comparar con el modelo teórico y analizar las fuentes de incertidumbre.
+
+\section{Conclusiones}
+Resumir las conclusiones principales del trabajo.
+
+% Contenido antiguo ocultado temporalmente mientras se completa la plantilla.
+\iffalse
+\title{Difracción de electrones}
+\author{Andrés Vinuesa Espinosa \and Miguel Ángel Montero Gómez}
+\maketitle
+
+\begin{abstract}
+En este trabajo se estudia la difracción de electrones en una muestra de
+grafito policristalino para comprobar la hipótesis de De Broglie. A partir de
+los potenciales de aceleración se calcularon las longitudes de onda de los
+electrones y se analizaron los radios de los anillos de difracción. La
+dependencia aproximadamente lineal del radio con $1/\sqrt{V}$ es compatible
+con la predicción teórica, aunque las discrepancias en las pendientes y en
+la identificación de los anillos muestran la influencia de las limitaciones
+geométricas y de la incertidumbre experimental. Finalmente, se compararon
+distintas combinaciones de órdenes de difracción y distancias interplanares
+para identificar los anillos observados.
+Cosas que faltan
+Como el guion va por partes no se si hacer un analisis global o de partes, veo mejor hacerlo de partes
+Meter alguna referencia de un libro
+Refinar la explicacion extra
+revisar todo para pillar gazapos.
+\end{abstract}
+
+\section{Fundamento Teórico}
+El electrón se puede ver como una onda con la hipótesis de De Broglie, que establece que toda parrtícual tiene asociad una longitud de onda dada por:
+\begin{equation}
+\lambda = \frac{h}{p}
+\end{equation}
+donde $h$ es la constante de Planck y $p$ es el momento lineal de la partícula. En el caso de un electrón, $p = mv$, donde $m$ es la masa del electrón y $v$ su velocidad.
+Por tanto se tiene la siguiente igualdad:
+\begin{equation}
+    eV=\frac{1}{2}mv^2=\frac{p^2}{2m}
+\end{equation}
+De donde se obtiene la siguiente expresión para la longitud de onda de De Broglie:
+\begin{equation}
+    \lambda = \frac{h}{\sqrt{2meV}}
+\end{equation}
+Donde e es la carga del electrón y V es el voltaje aplicado. Supondremos despreciables las correciones relativistas.
+
+Según la ley de Bragg, el haz de electrones al comportarse como una onda se difracta al incidr sobre una muestra
+de grafito policristalino depositada sobre una red de cobre.
+\begin{equation}
+    n\lambda = 2d\sin\theta
+    \label{eq:bragg}
+\end{equation}
+En el grafito policristalino, los planos están orientados aleatoriamente, provocando que el haz de electrones
+se difracte en forma de cono, provocando anillos de interferencia.
+Por la geometría del dispositivo experimental, se tiene la siguiente relación entre el radio de los anillos y el ángulo de difracción:
+\begin{equation}
+    sin(2\theta) = \frac{r}{R}
+\end{equation}
+Usaremos que para ángulos pequeños, que más adelante se comprobará que
+son los únicos que podemos ver en la pantalla flourescente obtenemos que:
+\begin{equation}
+    r=\frac{2Rn\lambda}{d}
+\end{equation}
+Donde $R$ es la distancia efectiva del dispositivo, que tomamos como
+\SI{65}{mm} según las especificaciones del fabricante.
+
+\section{Metodología}
+\subsection{Instrumentación}
+El experimento consiste en su totalidad en medir con un calibre los radios de los anillos de difracción que se forman en la pantalla fluorescente.
+Este proceso se llevó acabo con un calibre, el cual cuenta con el inconveniente de no poder curvarse para medir la esfera. 
+Sin embargo, hemos considerado que en las distancias que vamos a tratar, al ser ángulos muy pequeños, la diferencia entre el arco de circunferencia
+y su proyección horizontal es despreciable. Por tanto, podemos medir el radio de los anillos con el calibre y considerarlo como el radio de la circunferencia.
+
+Para controlar el momento de los electrones, se utiliza un generador de alto
+voltaje. Según la ecuación de De Broglie, el radio de los anillos varía de
+forma inversa con la raíz cuadrada del potencial aplicado.
+Se puede concluir entonces, que el número de los anillos que en la práctica pueden ser visibles vienen dados por el voltaje que puede suministrar nuestra fuente, en nuestro caso como máximo 5kV.
+Esto tiene las siguientes implicaciones:
+\begin{itemize}
+    \item Solo podemos ver los primeros 2 anillos de difracción.
+    \item El orden de los anillos que podemos ver se limitan al primero y al segundo orden de difracción.
+\end{itemize}
+
+La primera afirmación se justifica considerando un potencial de
+\SI{4}{kV} y una distancia interplanar de \SI{213}{pm}. Al aumentar el orden
+de difracción, aumenta proporcionalmente el radio previsto; por ello, los
+órdenes superiores pueden quedar fuera de la zona observable de la pantalla.
+En este análisis se consideran principalmente los anillos de primer orden.
+
+\subsection{Medida}
+En este proceso se presentaron varias anomalías que se describen a continuación:
+En el centro de la pantalla se presenta un punto brillante, correspondiente al haz de electrones, alrededor de este punto
+se pueden ver unos anillos que no cambian de radio al variar el voltaje.
+Estos anillos pueden ser causados por scattering con la propia pantalla, quemaduras infrigidas en la pantalla en otros experimentos.
+Pero no los hemos considerado en el análisis puesto que no tienen correlación alguna con el voltaje R²==0
+
+En segundo lugar, cuando se miden los dos anillos exteriores, es difícil discernir a ojo desnudo a algunos voltajes para los cuales los anillos,
+no se ven de forma muy intensa, donde empieza uno y donde termian otro.
+Creemos que esta es la principal fuente de error en la medida, y que puede ser responsable de las discrepancias experimentales con la teoría qeu se comentarán a continuación
+
+Por último, se ha observado que para una distancia interplanar del grafito, se pueden tener varios órdenes de difraccion,
+esto hace que observar diferentes anillos sea una tarea más díficl ya que podríamos estar teninedo órdenes de otras distancias interferiendo en la medida.
+Esto se hace más evidente al comprobar que cuando aumentamos el voltaje, el radio de algunas medidas fluctuaba sin tener una tendencia clara en algunas medidas,
+esto puede deberse a un error en la medida, debido a la falta de intensidad de los anillos, que hacía díficl discenir el borde.
+Otra posible explicación es que en algunas medieramos un anillo de difracción en lugar de otro, aunque esto es poco probable, ya que la variación con el voltaje no es 
+muy signficitativa.
+
+\section{Resultados}
+\subsubsection{Verificacion de la hipotesis de De Broglie}
+La longitud de onda de De Broglie de los electrones se ha calculado mediante
+\begin{equation}
+    \lambda=\frac{h}{\sqrt{2m_e eV}}.
+\end{equation}
+Para los potenciales aplicados, entre \SI{2480}{V} y \SI{5000}{V}, se obtienen
+longitudes de onda comprendidas entre \SI{17.3}{pm} y \SI{24.6}{pm}, con un
+valor medio aproximado de \SI{20.1}{pm}. Para una energía cinética media de
+\SI{2.5}{keV}, la expresión anterior da \(\lambda\simeq\SI{24.6}{pm}\),
+equivalente a \SI{0.246}{\angstrom}. Este orden de magnitud es consistente
+con el empleado en experimentos de difracción e interferencia de electrones,
+como el descrito por Tonomura et al.~\cite{tonomura1989demonstration}.
+
+La dependencia predicha por la ecuación de De Broglie es
+\begin{equation}
+    r=\frac{2Rh}{d\sqrt{2m_e e}}\frac{1}{\sqrt{V}},
+\end{equation}
+Es decir que si representamos $r$ frente a \(1/\sqrt{V}\) se debería obtener una relación lineal, sin ordenada en el origen.
+por lo que se ha representado el radio medido frente a \(1/\sqrt{V}\) y se
+ha realizado un ajuste lineal. La figura~\ref{fig:radius_vs_sqrt_voltage}
+muestra los datos experimentales y la recta ajustada.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\textwidth]{radiovssqrtv.png}
+    \caption{Radio del anillo de difracción en función de \(1/\sqrt{V}\).
+    La linealidad de esta representación permite comprobar la dependencia
+    predicha por la ley de De Broglie.}
+    \label{fig:radius_vs_sqrt_voltage}
+\end{figure}
+El ajuste lineal proporciona los siguientes parámetros:
+\begin{itemize}
+    \item Pendiente: \(b=0.6598\ \si{m\sqrt{V}}\).
+    \item Ordenada en el origen: \(a=0.00256\ \si{m}\).
+    \item Coeficiente de Pearson: \(R^2=0.84295\).
+\end{itemize}
+Como el valor de \(R^2\) es cercano a 1, se puede concluir que es bastante probable que exista una relación lineal ambas variables, lo cual
+apoya la validez de la hipótesis de De Broglie. 
+
+
+\subsubsection{Obtencion de la segunda distancia interplanar}
+También se comprobaron distintas combinaciones de orden de difracción y
+distancia interplanar utilizando
+\begin{equation}
+    r_{\mathrm{teo}}(V;n,d)=
+    \frac{2Rn}{d}\frac{h}{\sqrt{2m_e eV}}.
+\end{equation}
+Se consideraron los órdenes \(n=1,2,3,4\) y los valores
+\(d=\SI{123}{pm}\) y \(d=\SI{213}{pm}\). 
+Consideramos dos hipótesis para los datos obtenidos: La primera, que se tratasen de distinto orden de la misma distancia interplanar, 
+y la segunda, que se tratasen de un mismo orden de difracción pero con dos distancias interplanares distintas.
+La comparación de ambas hipótesis se resume en la tabla~\ref{tab:hypotheses}. Donde el error RMS conjunto se define como:
+\begin{equation}
+    \text{RMS}=\sqrt{\frac{1}{N}\sum_{i=1}^{N}(r_{\text{medido},i}-r_{\text{teorico},i})^2}
+\end{equation}
+
+\begin{table}[H]
+    \centering
+    \caption{Comparación entre las hipótesis de un mismo espaciamiento con
+    órdenes distintos y de dos espaciamientos interplanares diferentes.}
+    \label{tab:hypotheses}
+    \begin{tabular}{lcc}
+        \toprule
+        Hipótesis & Error RMS conjunto & Error RMS relativo \\
+        \midrule
+        Mismo \(d_1\), \(n=2,1\) & \SI{8.25}{mm} & \SI{35.8}{\percent} \\
+        \(d_2,d_1\), ambos \(n=1\) & \SI{6.00}{mm} & \SI{30.6}{\percent} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+En el ajuste de los dos anillos como órdenes distintos se obtuvieron
+\(d_{\text{exterior}}=\SI{186.1}{pm}\) y
+\(d_{\text{interior}}=\SI{266.2}{pm}\).
+ Comparados con los valores teóricos
+\(d_2=\SI{123}{pm}\) y \(d_1=\SI{213}{pm}\), respectivamente, las
+diferencias son de \SI{63.1}{pm} y \SI{53.2}{pm}. Por tanto, aunque esta
+asignación conserva el orden esperado entre las distancias, los valores
+obtenidos presentan discrepancias apreciables.
+
+\subsubsection{Analisis de Resultados}
+
+Con este criterio, la hipótesis de dos distancias interplanares diferentes
+describe mejor los datos: reduce el error RMS conjunto de
+\SI{8.25}{mm} a \SI{6.00}{mm}. La mejora es apreciable, aunque el error
+relativo sigue siendo aproximadamente del \SI{31}{\percent}, por lo que
+ninguna de las dos hipótesis puede considerarse una confirmación cuantitativa
+del modelo. 
+Motivos diversos pueden causar esta discrepancia, serán a continuación enumerados por su plausibilidad:
+\begin{itemize}
+    \item La medida de los radios de los anillos es difícil, y puede ser
+    que se hayan cometido errores sistemáticos al medir los radios de los
+    anillos, especialmente en el caso del anillo exterior, que es más débil. 
+    Es decir, al ser el anillo una circunferencia borrosa, es díficil discernir donde esta el borde pese a que el calibre sea bastante preciso. Esto es especialmente notorio
+    en el caso del anillo exterior, que es más débil, y el que menos concuerda con el valor teórico.
+    \item Algún defecto en la lámina de grafito por exposición a altos voltajes puede haber alterado el experimento.
+    \item La distancia interplanar del grafito puede variar, debido a alguna modificación interna de la muestra.
+\end{itemize}
+
+Y además debemos considerar que los instrumentos de medida no son óptimos y
+tienen tolerancias relativamente altas. En particular, el calibre no puede
+adaptarse a la curvatura de la pantalla y los anillos no presentan siempre
+un borde bien definido. Por ello, la incertidumbre instrumental indicada no
+recoge completamente la dificultad de identificar el centro y el borde de
+cada anillo; esta contribución adicional puede explicar parte de la
+dispersión residual observada.
+
+
+Finalmente, se debe declarar, que aunque los resultados disten de manera considerables de los tabulados, se tiene que son físicamente factibles, ya
+que están en el orden de magntiud correcto, y no inducen a contradicciones físicas. Por lo que el experimento da una 
+explicación cualitativa aceptable del comportamiento ondulatorio de los electrones, y de la validez de la hipótesis de De Broglie.
+
+\subsection{Orden de Difracción para medidas superiores a 5kV}
+Para esta sección, usaremos datos teóricos proporcionados por el guion de prácticas
+de la asignatura~\cite{guioncuantica2026}.
+Aunque el guion propone que usemos la ecuación de Bragg~\eqref{eq:bragg}, para cada valor por separado, nosotros nos hemos 
+decantado por usar el método de ajuste de curvas, usando mínimos cuadrados no lineales. Esto nos permite usar directamente el modelo con arcoseno, 
+que evita aproximaciones de ángulos pequeños, problemáticas en los anillos exteriores ya que forman más de 10 grados con el haz central. Para el ajuste se utilizó
+la función \texttt{curve\_fit} de SciPy~\cite{scipycurvefit}.
+Para el anillo $r_3$ se obtuvieron los siguientes valores de la distancia
+interplanar al probar los distintos órdenes:
+\begin{table}[H]
+    \centering
+    \caption{Distancias interplanares obtenidas para el anillo \(r_3\).}
+    \begin{tabular}{cc}
+        \toprule
+        Orden \(n\) & Distancia obtenida \\
+        \midrule
+        1 & \SI{50.01}{pm} \\
+        2 & \SI{90.82}{pm} \\
+        3 & \SI{136.00}{pm} \\
+        4 & \SI{181.00}{pm} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+De todos estos valores, el que está más cercano a las distancias tabuladas
+es el correspondiente a $n=2$, que se identifica con el segundo orden de
+difracción asociado a $d_3=\SI{80.5}{pm}$.
+
+Para $r_4$, siguiendo el mismo procedimiento, se obtienen:
+\begin{table}[H]
+    \centering
+    \caption{Distancias interplanares obtenidas para el anillo \(r_4\).}
+    \begin{tabular}{cc}
+        \toprule
+        Orden \(n\) & Distancia obtenida \\
+        \midrule
+        1 & \SI{28.94}{pm} \\
+        2 & \SI{57.88}{pm} \\
+        3 & \SI{86.82}{pm} \\
+        4 & \SI{115.75}{pm} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+De todos estos valores, el que más encaja con el valor tabulado es el
+correspondiente a $n=2$, que es casi idéntico al valor tabulado
+$d_4=\SI{59.1}{pm}$.
+\subsection{Actividad Extra}
+Las partículas no pueden ser fotones, ya que la longitud de onda del fotón viene dada por $\frac{h}{p}$ y, usando la ecuación de Bragg~\eqref{eq:bragg}~\cite{bragg1915}, se obtiene
+que r=2R/dn*h/v, es decir una constante, independiente del voltaje, lo cual vemos que no es el caso.
+Si las partículas fueran neutrones, no adquirirían experimentarían fuerza alguna al ser somativas al campo electrico, por ende su momento p sería constante.
+Esto implica que r=2R/dn*h/p, es decir una constante, independiente del voltaje, lo cual vemos que no es el caso.
+Por tanto las partículas deben ser electrones, ya que son las únicas que cumplen con la relación de De Broglie y la ley de Bragg.
+Podrìan ser positrones, o protones, la primera no es el caso ya que sabemos que en un catodo a energías cotidianas no podemos generar antimateria sin que sea instantaneamente anquilida.
+Y si fuera un protón, su masa es 1836 veces mayor que la del electrón, por lo que su longitud de onda sería mucho menor, y el radio de los anillos mucho mayor, lo cual no es el caso,
+ya que comparando con \cite{tonomura1989demonstration} vemos que los radios de los anillos son del mismo orden de magnitud, por lo que no pueden ser protones.
+
+\bibliography{biblio}
+\end{document}
+\fi
