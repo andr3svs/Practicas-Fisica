@@ -1,0 +1,9 @@
+transicion,lambda_NIST_nm,intensidad_relativa_NIST_fuente,lambda_pico_observado_nm,diferencia_nm,Value_arbitrario,prominencia,estado
+Hg-1,365.0579,,365.10,0.04,3.333,1.669838,no separable por la resolucion
+Hg-2,365.4843,,365.10,-0.38,3.333,1.669838,no separable por la resolucion
+Hg-3,404.6564,,405.10,0.44,2.245,1.107509,asignacion tentativa
+Hg-4,435.8335,,435.10,-0.73,0.6107,0.2947825,asignacion tentativa
+Hg-5,546.0750,,545.60,-0.48,3.333,1.668663,posible recorte; posicion tentativa
+Hg-6,576.961,,,,,,no separable por la resolucion
+Hg-7,578.969,,,,,,no separable por la resolucion
+Hg-8,579.067,,,,,,no separable por la resolucion

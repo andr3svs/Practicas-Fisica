@@ -1,0 +1,14 @@
+transicion,lambda_NIST_nm,intensidad_relativa_NIST_fuente,lambda_pico_observado_nm,diferencia_nm,Value_arbitrario,prominencia,estado
+2-3,656.2852,500000,656.50,0.21,0.7655,0.3755848,asignacion tentativa
+2-4,486.135,180000,,,,,sin maximo prominente
+2-5,434.0472,90000,,,,,sin maximo prominente
+2-6,410.1734,70000,,,,,sin maximo prominente
+2-7,397.0075,30000,,,,,sin maximo prominente
+2-8,388.9064,70000,,,,,sin maximo prominente
+2-9,383.5397,30000,,,,,no separable por la resolucion
+2-10,379.7909,17000,,,,,no separable por la resolucion
+2-11,377.0633,9000,,,,,no separable por la resolucion
+2-12,375.0151,8000,,,,,no separable por la resolucion
+2-13,373.4369,6000,,,,,no separable por la resolucion
+2-14,372.1946,5000,,,,,no separable por la resolucion
+2-15,371.1978,3300,,,,,no separable por la resolucion

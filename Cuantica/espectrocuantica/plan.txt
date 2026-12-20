@@ -1,0 +1,18 @@
+Plan: Espectrometría Atómica
+Analizar hidrógeno y helio con los datos disponibles, contrastar las líneas observadas con NIST, aplicar la fórmula de Balmer adjunta y generar espectros y diagramas de Grotrian. Neón queda fuera hasta que haya un CSV.
+
+FIJARS EEN LA EL PDF QUE ESTA EN LA CARPETA; ES UN EJEMPLO DE LO QUE HABRIA QUE HACER.
+Pasos
+Hipotesis: Numero de cuentas puede estar relacionado de alguna forma con el numero de fotones e intervalo de tiempo entre medidas, es probable que la guia la haya hecho un LLM y esto es ambiguo.
+
+Ampliar el análisis de p3.py para leer los CSV pese a sus cabeceras instrumentales, localizar picos distinguir maximos y minimos y generar tablas y gráficas. Las carpetas espectros y espectrocuantica parecen contener copias, así que no se tratarán como mediciones independientes.
+Comprobar la calibración con mercurio usando solo las líneas que la resolución disponible permita distinguir, e informar las discrepancias sin atribuir una precisión que los datos no sostienen.
+Para hidrógeno, calcular las longitudes de onda de Balmer y compararlas con los picos observados y los valores de NIST. Para helio, asignar las líneas identificables y comparar las tomas disponibles.
+Para los diagramas de Gotrian, buscar en internet si hay alguna herramienta en python que permite integrarlos, no desarrollar implementacion desde 0.
+Dibujar los espectros y diagramas de Grotrian para hidrógeno y helio, indicando las transiciones asignadas y las que queden inciertas.
+Explicar la diferencia entre las intensidades de referencia de NIST y las mediciones del montaje a 5000 V.
+Límites de los datos
+
+Los CSV tienen 100 puntos y un paso nominal de 5 nm; esa resolución limita la precisión de las posiciones de pico y la calibración.
+Los archivos etiquetan Value como intensidad arbitraria, no como cuentas absolutas. Se podrá comparar la intensidad relativa registrada, pero no concluir una comparación cuantitativa de cuentas con NIST. Para eso harían falta datos sin normalizar y ajustes de adquisición, como tiempo de integración y ganancia.
+Se propone usar Hidrogeno.csv como toma principal de hidrógeno y comparar las tomas de 100 y 2000 ms; para helio se

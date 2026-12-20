@@ -1,0 +1,6 @@
+Comparacion espectral: datos locales frente a las tablas NIST aportadas.
+Las intensidades NIST son relativas a fuentes publicadas; no existe una escala comun entre fuentes y, en general, no estan corregidas por sensibilidad espectral.
+Los CSV declaran Y-Label=Arbitrary, NoiseFilter=True y AmplCorrection=True. No contienen cuentas brutas calibradas; Value/ms solo es un diagnostico, no flujo de fotones.
+La comparacion entre exposiciones no muestra escalado lineal de Value con el tiempo de integracion. El intervalo de espera entre medidas no aumenta las cuentas acumuladas de una exposicion.
+El encargo especifica 5000 V, pero esa tension no aparece en los metadatos de los CSV; se toma como condicion experimental comunicada, no como ajuste verificado desde el archivo.
+El muestreo nominal de 5 nm limita la asignacion de lineas cercanas y el chequeo de mercurio; picos saturados o mezclas se marcan como no concluyentes.

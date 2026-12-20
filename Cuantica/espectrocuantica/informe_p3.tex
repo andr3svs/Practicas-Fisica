@@ -1,0 +1,170 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{siunitx}
+\usepackage{hyperref}
+\usepackage{float}
+
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\refname}{Referencias}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+}
+
+\title{Práctica 3: Espectrometría atómica}
+\author{} % Completa con tu nombre
+\date{}   % Completa con la fecha de entrega
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Se analizan los espectros  GEMINADA de emisión experimentales de hidrógeno y helio, y se contrastan sus rasgos prominentes con las longitudes de onda e intensidades relativas de referencia del \textit{National Institute of Standards and Technology} (NIST)~\cite{nist}. Para el hidrógeno se calculan además las longitudes de onda teóricas de la serie de Balmer. Previamente se realiza una comprobación limitada de la calibración en longitud de onda mediante un espectro de mercurio, y se construyen diagramas de Grotrian únicamente a partir de las transiciones asignadas a máximos prominentes. La resolución nominal de \SI{5}{nm} y la escala arbitraria de intensidad de los datos acotan el alcance cuantitativo de las conclusiones sobre posiciones e intensidades relativas.
+\end{abstract}
+
+\section{Objetivos y alcance}
+El presente informe aborda la caracterización espectroscópica del hidrógeno y el helio en el rango visible y ultravioleta cercano, junto con la verificación de la escala de longitudes de onda empleando una lámpara de mercurio. No se incluye el análisis del neón al no disponerse de registros experimentales para este elemento.
+
+\section{Datos y metodología}
+Los espectros analizados constan de 100 muestras equiespaciadas con un paso nominal de \SI{5}{nm}, expresando la señal en función de la longitud de onda en nanómetros y una intensidad arbitraria (\texttt{Value}) que incorpora filtros y correcciones internas de adquisición.
+
+Para la identificación de rasgos espectrales, los datos se ordenan por longitud de onda y se aplica un suavizado local de tres puntos. Posteriormente, se seleccionan aquellos máximos y mínimos locales cuya prominencia supera un umbral definido a partir de las segundas diferencias de la señal. Este criterio permite filtrar fluctuaciones espúreas debidas al ruido, si bien no mejora la resolución espectral intrínseca del instrumento.
+
+Para el hidrógeno, las longitudes de onda teóricas de la serie de Balmer se calculan mediante la expresión:
+\begin{equation}
+    \lambda_{n,2} = \frac{12401.456\,4n^2}{13.605804\,(n^2-4)}\;\text{\AA}, \qquad n\geq 3,
+\end{equation}
+convirtiendo el resultado a nanómetros para su contraste directo con los picos experimentales.
+
+La asignación de líneas atómicas se efectúa emparejando cada máximo prominente con la transición de referencia NIST más próxima dentro de una tolerancia del orden de un paso de muestreo (\SI{5}{nm}). Cuando varias transiciones de referencia se encuentran separadas por menos que la resolución nominal, se consideran no resolubles y se excluyen de las asignaciones individuales. Finalmente, a partir de las transiciones identificadas se elaboran diagramas de Grotrian etiquetados con las longitudes de onda observadas; en el caso del helio, cada panel emplea como origen energético su propio nivel inferior, por lo que los desplazamientos verticales entre familias no son comparables entre sí.
+
+\section{Resultados y discusión}
+
+\subsection{Comprobación de calibración con mercurio}
+Con carácter previo al análisis de las muestras de interés, se contrastaron las líneas más intensas del mercurio frente a los valores de referencia~\cite{nist} (Figura~\ref{fig:espectro-hg} y Tabla~\ref{tab:mercurio}). Las líneas individuales situadas en \SI{404.656}{nm}, \SI{435.834}{nm} y \SI{546.075}{nm} se registran en \SI{405.10}{nm}, \SI{435.10}{nm} y \SI{545.60}{nm}, respectivamente, con discrepancias inferiores a \SI{0.8}{nm}.
+
+No obstante, el paso de muestreo impide resolver el doblete en torno a \SI{365}{nm} y las líneas próximas en la región de 577--579~nm. Adicionalmente, varios picos alcanzan el valor máximo de \num{3.333}, evidenciando saturación o recorte en el detector. En consecuencia, este registro únicamente permite una verificación aproximada de la calibración en longitud de onda.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth,height=0.60\textheight,keepaspectratio]{resultados_p3/mercurio_espectro.png}
+    \caption{Espectro de emisión del mercurio utilizado para la comprobación aproximada de la calibración en longitud de onda.}
+    \label{fig:espectro-hg}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Comprobación de calibración con mercurio: líneas resueltas y detectadas.}
+\label{tab:mercurio}
+\begin{tabular}{lrrrrp{3.4cm}}
+\toprule
+Línea & $\lambda_{\rm ref}$ (nm) & $\lambda_{\rm exp}$ (nm) & $\Delta\lambda$ (nm) & \texttt{Value} & Estado \\
+\midrule
+Hg-1 & 365.0579 & 365.10 &  0.04 & 3.3330 & No separable por la resolución \\
+Hg-2 & 365.4843 & 365.10 & -0.38 & 3.3330 & No separable por la resolución \\
+Hg-3 & 404.6564 & 405.10 &  0.44 & 2.2450 & Asignación tentativa \\
+Hg-4 & 435.8335 & 435.10 & -0.73 & 0.6107 & Asignación tentativa \\
+Hg-5 & 546.0750 & 545.60 & -0.48 & 3.3330 & Posible recorte; posición tentativa \\
+Hg-6 & 576.9610 &        &       &        & No separable por la resolución \\
+Hg-7 & 578.9690 &        &       &        & No separable por la resolución \\
+Hg-8 & 579.0670 &        &       &        & No separable por la resolución \\
+\bottomrule
+\end{tabular}
+\end{table}
+¿Porque salen rayas mas alla del rango de 700 nm? Segun llm, difraccion de segundo orden, fallo en al respuesta del detector etc.
+\subsection{Hidrógeno}
+En la adquisición principal de \SI{300}{ms} (Tabla~\ref{tab:hidrogeno}), la línea H$\alpha$ ($n=3\to 2$) se localiza en \SI{656.50}{nm} frente a \SI{656.2852}{nm} de referencia ($\Delta\lambda = \SI{0.21}{nm}$), mientras que H$\beta$ ($n=4\to 2$) aparece en \SI{485.30}{nm} frente a \SI{486.1350}{nm} ($\Delta\lambda = \SI{-0.83}{nm}$). La línea H$\gamma$ y los términos superiores de la serie de Balmer no superan el umbral de prominencia establecido en esta toma, por lo que no se consideran detecciones firmes.
+
+En la toma adicional de \SI{100}{ms} (Figura~\ref{fig:espectro-h-100}), únicamente la línea H$\alpha$ supera el criterio de prominencia, manteniendo su posición en \SI{656.50}{nm}. Finalmente, la Figura~\ref{fig:grotrian-h} muestra el diagrama de Grotrian construido con las dos transiciones asignadas.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth,height=0.58\textheight,keepaspectratio]{resultados_p3/hidrogeno_100ms_espectro.png}
+    \caption{Espectro de hidrógeno con un tiempo de exposición de \SI{100}{ms}.}
+    \label{fig:espectro-h-100}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Comparación con referencias NIST para hidrógeno (\SI{300}{ms}).}
+\label{tab:hidrogeno}
+\begin{tabular}{lrrrrrp{3.4cm}}
+\toprule
+Transición & $\lambda_{\rm NIST}$ (nm) & Int.\ rel.\ NIST & $\lambda_{\rm exp}$ (nm) & $\Delta\lambda$ (nm) & \texttt{Value} & Estado \\
+\midrule
+$n=3\to 2$ (H$\alpha$) & 656.2852 & 500000 & 656.50 &  0.21 & 0.99180 & Asignación tentativa \\
+$n=4\to 2$ (H$\beta$)  & 486.1350 & 180000 & 485.30 & -0.83 & 0.03615 & Asignación tentativa \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.50\textwidth,height=0.40\textheight,keepaspectratio]{resultados_p3/hidrogeno_grotrian.png}
+    \caption{Diagrama de Grotrian del hidrógeno construido a partir de las transiciones de la serie de Balmer detectadas (H$\alpha$ y H$\beta$).}
+    \label{fig:grotrian-h}
+\end{figure}
+Aqui realmente hay un monton de ruido, hay uno que si sale bien, luego lo del final volvemos a la  misma historia que sale un monton de ruido en la msima region del espectro, todo el rato ni puta idea de porque pasa.
+\clearpage
+\subsection{Helio}
+En el espectro principal de \SI{300}{ms} (Figura~\ref{fig:espectro-he-300} y Tabla~\ref{tab:helio-300}), se asignan tentativamente rasgos próximos a las referencias NIST en \SI{388.953}{nm}, \SI{587.438}{nm}, \SI{668.214}{nm} y \SI{728.009}{nm}. El máximo en \SI{706.90}{nm} se asocia a la transición $1s3s\,^3S \to 1s2p\,^3P^\circ$ (\SI{705.980}{nm}), si bien su amplitud alcanza \num{3.333}, lo que indica posible recorte o saturación; por esta razón se marca como posición tentativa y no se interpreta cuantitativamente su intensidad.
+
+Las transiciones cercanas a \SI{501.456}{nm} y \SI{504.671}{nm} no pueden resolverse por separado con el muestreo disponible y, por tanto, no figuran como detecciones individuales en la tabla. La Figura~\ref{fig:grotrian-he} recoge el diagrama de Grotrian correspondiente a las transiciones asignadas.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth,height=0.30\textheight,keepaspectratio]{resultados_p3/helio_espectro.png}
+    \caption{Espectro de helio con un tiempo de exposición de \SI{300}{ms}.}
+    \label{fig:espectro-he-300}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth,height=0.60\textheight,keepaspectratio]{resultados_p3/gotrianbueno_helio.png}
+    \caption{Diagramas de Grotrian del helio para las transiciones asignadas en la toma de \SI{300}{ms}. Cada panel utiliza su propio nivel inferior como origen energético relativo.}
+    \label{fig:grotrian-he}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Comparación con referencias NIST para helio (\SI{300}{ms}).}
+\label{tab:helio-300}
+\begin{tabular}{lrlrrrp{3.4cm}}
+\toprule
+Transición & $\lambda_{\rm NIST}$ (nm) & Int.\ rel.\ NIST & $\lambda_{\rm exp}$ (nm) & $\Delta\lambda$ (nm) & \texttt{Value} & Estado \\
+\midrule
+$1s3p\,^3P^\circ \to 1s2s\,^3S$ & 388.9530 & 2*500     & 390.10 &  1.15 & 0.1039 & Asignación tentativa \\
+$1s3d\,^3D \to 1s2p\,^3P^\circ$ & 587.4380 & 4*500,100 & 585.90 & -1.54 & 0.1314 & Asignación tentativa \\
+$1s3d\,^1D \to 1s2p\,^1P^\circ$ & 668.2140 & 100       & 666.60 & -1.61 & 0.1442 & Asignación tentativa \\
+$1s3s\,^3S \to 1s2p\,^3P^\circ$ & 705.9800 & 2*200,30  & 706.90 &  0.92 & 3.3330 & Posible recorte; posición tentativa \\
+$1s3s\,^1S \to 1s2p\,^1P^\circ$ & 728.0090 & 50        & 727.10 & -0.91 & 0.1621 & Asignación tentativa \\
+\bottomrule
+\end{tabular}
+\end{table}
+Y aqui esto es la repanocha porque sale un maximo aqui cerca de 800 nm que no sale ni en el NIST XD.
+\section{Conclusiones}
+
+\begin{thebibliography}{9}
+\bibitem{nist}
+A.~Kramida, Yu.~Ralchenko, J.~Reader y NIST ASD Team,
+\textit{NIST Atomic Spectra Database} (ver.~5.11),
+National Institute of Standards and Technology, Gaithersburg, MD.
+Disponible en: \url{https://physics.nist.gov/asd}.
+\end{thebibliography}
+
+\end{document}

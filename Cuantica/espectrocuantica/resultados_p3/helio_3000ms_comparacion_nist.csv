@@ -1,0 +1,16 @@
+transicion,lambda_NIST_nm,intensidad_relativa_NIST_fuente,lambda_pico_observado_nm,diferencia_nm,Value_arbitrario,prominencia,estado
+1s4p 3Po -> 1s2s 3S,318.639,2*20,,,,,fuera del rango medido
+1s3p 3Po -> 1s2s 3S,388.9530,2*500,390.10,1.15,0.1199,0.06414375,asignacion tentativa
+1s4p 1Po -> 1s2s 1S,396.588,20,,,,,sin maximo prominente
+1s5d 3D -> 1s2p 3Po,402.614,4*50,,,,,sin maximo prominente
+1s5s 3S -> 1s2p 3Po,412.258,2*12,,,,,sin maximo prominente
+1s4d 1D -> 1s2p 1Po,438.374,10,,,,,sin maximo prominente
+1s4d 3D -> 1s2p 3Po,447.214,"5*200,25",,,,,sin maximo prominente
+1s4s 3S -> 1s2p 3Po,471.724,2*30,,,,,sin maximo prominente
+1s5d 1D -> 1s2p 1Po,492.215,20,,,,,sin maximo prominente
+1s3p 1Po -> 1s2s 1S,501.4560,100,505.40,3.94,0.03632,0.0206535,no separable por la resolucion
+1s4s 1S -> 1s2p 1Po,504.6710,10,505.40,0.73,0.03632,0.0206535,no separable por la resolucion
+1s3d 3D -> 1s2p 3Po,587.4380,"4*500,100",585.90,-1.54,0.139,0.089305,asignacion tentativa
+1s3d 1D -> 1s2p 1Po,668.2140,100,666.60,-1.61,0.1496,0.075624,asignacion tentativa
+1s3s 3S -> 1s2p 3Po,705.9800,"2*200,30",706.90,0.92,0.3333,0.174279,asignacion tentativa
+1s3s 1S -> 1s2p 1Po,728.0090,50,727.10,-0.91,0.2016,0.08971,asignacion tentativa
