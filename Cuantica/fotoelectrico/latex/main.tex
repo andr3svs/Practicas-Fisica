@@ -1,0 +1,134 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{babel}
+\babelprovide[import,main]{spanish}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage[output-decimal-marker={,}]{siunitx}
+\usepackage{float}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\title{Efecto fotoeléctrico}
+\author{Andrés Vinuesa Espinosa \and Miguel Ángel Montero Gómez}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Haciendo uso de la energía propia de un fotón y una red de difracción, el objetivo de esta práctica es estudiar la variación del potencial de frenado propio de las longitudes de onda de los colores del espectro característico del mercurio y a diferentes órdenes de difracción, además del tiempo de estabilización de este potencial a diferentes intensidades. En la práctica se ha visto que efectivamente el potencial de frenado permanece relativamente constante para cada color independientemente de la intensidad, pero que al disminuir ésta el tiempo de estabilización se veía aumentado. 
+\end{abstract}
+
+\section{Fundamento teórico}
+Para llevar acabo esta experiecia hacemos uso de la energía asociada a los fotones y de la energía de extracción necesaria para liberar un electrón de la placa de incidencia.
+
+Cualquier fotón lleva asociado con él una energía que depende de su frecuencia y por ende también de su longitud de onda, tal que
+\begin{equation}
+    E=h\nu=h\frac{1}{T}=h\frac{c}{\lambda},
+\end{equation}
+donde $h$ es la constante de Plank, $c$ la velocidad de la luz, $\nu$ y $\lambda$ la frecuencia y la longitud de onda del fotón en aire respectivamente. A la hora de hacer los cálculos, realizaremos la aproximación $n_{Vacío}=n_{Aire}$.
+
+Además, extraer un electrón de la placa de incidencia requiere de una energía $W_0$ propia del material de la placa, por lo que si un fotón incide sobre esta y le transfiere toda su energía al electrón podemos expresar la suma de energías como
+\begin{equation}
+    E_\nu=W_0+E_e,
+\end{equation}
+donde $E_e$ es la energía restante que le queda al electrón, que se transforma en energía cinética. Así, si lo que quisiesemos es que ningún electrón saliese con velocidad de la placa, tendríamos que situar un potencial $V_0$ en el montaje de forma que
+\begin{equation}
+    E_e=T+V=0\iff V=T=E_\nu-W_0,
+\end{equation}
+donde $V=e\cdot V_0$, siendo $e$ la carga del electrón. Así, lo que obtenemos es que el potencial de frenado necesario para detener totalmente el traspaso de electrones para un cierto fotón se obtiene analíticamente tal que
+\begin{equation}\label{eq:PotFren}
+    V_0=\frac{hc}{e\cdot\lambda}-\frac{W_0}{e}.
+\end{equation}
+Viendo por tanto esta fórmula, lo que se puede concluir teóricamente es que este potencial de frenado dependerá únicamente de la longitud de onda del fotón en cuanto a su crecimiento y el único efecto que tendrá la energía de extracción será en determinar la longitud de onda umbral a la que podrá ocurrir efecto fotoeléctrico, dándonos una expresión para la frecuencia mínima a la que ocurre el efecto, denominada frencuencia umbral, tal que
+\begin{equation}
+    \nu_0=\frac{W_0}{h}.
+\end{equation}
+
+Además, haremos uso de una red de difracción para poder separar las longitudes de onda del espectro característico del mercurio, siendo el ángulo con el que salen estan longitudes obtenido a partir de
+\begin{equation}
+    d_{red}\sin{\theta}=n\lambda, n=0,\pm1,\pm2,...
+\end{equation}
+
+\section{Metodología}
+\subsection{Instrumentación}
+Para realizar el experimento se necesita de una fuente de luz con vapor de mercurio para que podamos obtener su espectro característico, una red de difracción que nos permita separar las longitudes de onda, una célula fotoeléctrica en la que incidan los fotones y que regule su potencial de frenado tal que no permita el salto de una placa a otra de los electrones, un soporte que permita el giro de la célula fotoeléctrica para poder posicionarla tal que incida cierta luz de cierto orden y un voltímetro para poder medir esta diferencia de potencial que surge entre las placas. Además, para poder realizar diversas medidas en el estudio sobre la dependencia del potencial de frenado con el flujo de fotones incidente, se hace uso de un filtro de intensidad que permite el paso del 100\%, 80\%, 60\%, 40\% o 20\% de intensidad en función de la posición de la lámina en la que incida la luz. Por último, para poder eliminar luces parásito y sobre todos las longitudes de onda correspondientes al azul y al violeta, para las medidas del amarillo y el verde se usan filtros de los mismos colores respectivamente, que se asumen que son multicapa y permiten el paso en una incidencia normal primordialmente del color del que están compuestos.
+
+\subsection{Medidas}
+La toma de medidas se empieza a realizar una vez la fuente de la lámpara es encendida, la célula fotoeléctrica está en funcionamiento y el voltímetro está conectado a ésta. Primeramente se sitúa una de las franjas de color en el hueco de la célula tal que incide perpendicular a la superficie. Se presiona el botón que reinicia el potencial de la célula fotoeléctrica mientras que a su vez se comienza un cronómetro para poder medir el tiempo de estabilización y en el momento en el que el potencial deje de variar se para el temporizador y se toma como medida tanto el tiempo transcurrido como el potencial de la célula. Estas medidas se realizan tanto para el primer como para el segundo orden de difracción, colocando los filtros de color mencionados anteriormente cuando sea correspondiente. Además, para el primer orden, se hace uso de los filtros de intensidad y se realizan las medidas para cada uno de los factores de transmitancia.
+
+\section{Resultados}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{VoltFE.png}
+    \caption{Volaje medido en función de la frecuencia.}
+    \label{fig:VoltFrenReal}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{VoltFitFE.png}
+    \caption{Voltaje estimado en función de la frecuencia a partir de las medidas realizadas.}
+    \label{fig:VoltFrenAj}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{TiempoFE.png}
+    \caption{Tiempo de estabilización medido en función de la frecuencia.}
+    \label{fig:TiempEstReal}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+Intensidad            & $a$ [(J$\cdot$s)/C]                  & $b$ [J/C]      & h [J$\cdot$s]                   & $\nu_0$ [s$^{-1}$]            & W [J]                   \\ \hline
+100\%                 & $4.27\cdot10^{-15}$ & -1.474 & $6.84\cdot10^{-34}$ & $3.45\cdot10^{14}$ & $2.36\cdot10^{-19}$ \\ \hline
+80\%                  & $3.99\cdot10^{-15}$ & -1.317 & $6.38\cdot10^{-34}$ & $3.30\cdot10^{14}$ & $2.11\cdot10^{-19}$ \\ \hline
+60\%                  & $3.99\cdot10^{-15}$ & -1.317 & $6.40\cdot10^{-34}$ & $3.30\cdot10^{14}$ & $2.11\cdot10^{-19}$ \\ \hline
+40\%                  & $3.93\cdot10^{-15}$ & -1.266 & $6.29\cdot10^{-34}$ & $3.22\cdot10^{14}$ & $2.03\cdot10^{-19}$ \\ \hline
+20\%                  & $5.57\cdot10^{-15}$ & -1.01  & $5.72\cdot10^{-34}$ & $2.83\cdot10^{14}$ & $1.62\cdot10^{-19}$ \\ \hline
+100\% (Segundo Orden) & $3.08\cdot10^{-15}$ & -0.571 & $4.93\cdot10^{-34}$ & $1.86\cdot10^{14}$ & $9.15\cdot10^{-20}$ \\ \hline
+\end{tabular}
+\caption{Resultados obtenidos para cada intensidad. $a$ y $b$ se corresponden con la pendiente y la ordenada en el origen de la ecuación del potencial de frenado \ref{eq:PotFren}.}
+\end{table}
+
+Comparando el resultado de la constante de Planck real, $h=6.63\cdot10^{-34}$ con el obtenido teóricamente, podemos observar que para la mayoría de casos el valor obtenido es razonable, estando dentro de los parámetros aceptables de un error relativo inferior al 30\%.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|}
+\hline
+$\Delta h$ {[}\%{]} \\ \hline
+3.18                \\ \hline
+3.64                \\ \hline
+3.38                \\ \hline
+5.07                \\ \hline
+13.70               \\ \hline
+25.53               \\ \hline
+\end{tabular}
+\end{table}
+
+En cuanto a la frecuencia umbral, no podemos compararla con el valor teórico puesto que varía en función del material con el que trabajemos. Sin embargo, lo que sí sabemos es que teóricamente debería ser una constante para este material, y aunque para la mayoría sí lo son, podemos ver que con la reducción de intensidad el valor calculado también disminuye, al igual que para el segundo orden, que es considerablemente menor que el resto de valores. Por tanto, podemos apreciar esa misma tendencia para el potencial de frenado, puesto que depende directamente de la frecuencia umbral.
+
+Se puede apreciar de nuestros datos \ref{fig:VoltFrenReal} que el potencial de frenado sigue una tendencia aproximadamente constante para tanto las diferentes intensidades como para el segundo orden de difracción. Sin embargo, a la hora de realizar el ajuste, lo que podemos comprobar es que las frecuencias umbrales obtenidas, que teóricamente deberían ser la misma, difieren en cantidades considerables \ref{fig:VoltFrenAj}. Esto se puede deber a diversos motivos, siendo el principal que nuestra muestra de datos es demasiado escasa como para poder realizar esta extrapolación de forma acertada y por ende obteniendo datos que no coinciden con la teoría, y también el hecho de que los electrones en la célula fotoeléctrica tienen una distribución de energía térmica que ensancha la función de trabajo y por tanto nos da distintos valores que al ajustar dan como resultado distintas pendientes \cite{FrecUmbral}.
+
+En cuanto al tiempo de estabilización, se puede apreciar que aumenta conforme la intensidad disminuye. Puesto que el efecto fotoeléctrico sucede instantáneamente una vez inciden fotones con energía suficiente como para poder separar electrones de la placa de incidencia y hemos mencionado anteriormente y visto que la intensidad no juega un papel en este efecto, atribuimos esta variación del tiempo de estabilización a la propia medida del voltaje asumiendo que nuestro voltímetro utiliza un capacitor para realizarla, así debiendo cumplir que el voltaje captado por el voltímetro es igual a $V=V_0\left(1-e^{-t/\tau}\right),\tau=RC$, donde la capacitancia $C$ depende de la corriente entre las placas y por ende también de la intensidad.
+Esto también puede explicar porqué en segundo orden los tiempos de estabilización son generalmente mayores, puesto que al estar observando una difracción de la luz de mayor orden la intensidad asociada a cada longitud de onda es menor.
+
+En cuanto a una dependencia con la frencuencia, no parece haber ninguna clara puesto que los valores de tiempo obtenidos para ciertas intensidades sufren comportamientos distintos a los obtenidos para otras, pudiendose apreciar en algunas un incremento en los extremos mientras que para otras una disminución.
+
+El potencial de frenado obtenido tanto para la radiación verde como para la amarilla sin situar ningún filtro era considerablemente más elevado de lo esperado. La justificación de esto es primordialmente la presencia de luz azul parásita, que al tener una mayor frecuencia se le atribuye un mayor potencial de frenado y por ende nos altera completamente la medida. En este caso el problema era el mal funcionamiento del filtro verde, puesto que en primer orden este efecto también se daba. A lo que hemos atribuido que el filtro verde no resuelva la discrepancia es que, asumiendo que el filtro es un diseño de antireflejo multicapa, tiene una dependencia con el ángulo de incidencia de la luz y, por ende, a ciertos ángulos permite pasar longitudes de onda para las que el filtro no está pensado. Por ello, y como se podía ver en la práctica, lo más probable es que a este orden de difracción la luz comenzase a alterar su patrón de difracción de tal forma que la incidencia de la luz verde no fuese normal tal que menos luz verde puduiese atravesar el filtro, y una mayor cantidad de luz parásita azul con incidencia no normal se hiciese paso y alterase por tanto la medida del voltaje, hipótesis que tienen sentido considerando que el potencial de la luz verde que observamos no supera al de la luz azul, dando a entender que es más bien una mezcla entre ambas.
+
+\bibliographystyle{unsrt}
+\bibliography{biblio}
+
+\end{document}

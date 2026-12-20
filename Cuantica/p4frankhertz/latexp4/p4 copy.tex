@@ -66,39 +66,49 @@ y reduce así los efectos parásitos.
 \section{Metodología}
 
 \subsection{Instrumentación}
-La experiencia de Franck--Hertz con neón se realiza de forma automática mediante un software que permite elegir los potenciales de entrada y realiza un barrido de corrientes conforme aumenta el potencial de aceleración.
+A diferencia del experimento con mercurio, la experiencia de Franck--Hertz con neón se realiza de forma automática mediante un software que permite elegir los potenciales de entrada y realiza un barrido de corrientes conforme aumenta el potencial de aceleración, y sin necesidad de calentar la sustancia puesto que el neón naturalmente se encuentra en estado gaseoso, evitando así discrepancias en las medidas causadas por el calor.
 El software permite elegir el potencial de frenado, y los potenciales de entrada $U_H$, $U_2$ y $U_3$. El software genera un archivo con la gráfica obtenida, y un archivo de datos con los valores de corriente y voltaje obtenidos experimentalmente.
 Como el fabricante no proporciona ningún tipo de incertidumbre, y estimarla mediante la corriente y el potencial no resulta trivial, ya que la fuente puede tener incertidumbres diferentes,
 según el rango de voltaje, se ha decidido tomar la incertidumbre propuesta por \cite{franckhertz2026} de 1eV. Para un dispositivo similar al nuestro.
 Por límitaciones técnicas esta incertidumbre tiene un valor más bien cualitativo, y no se puede considerar una incertidumbre estadística, por lo que no se ha realizado un análisis de propagación de errores.
 
-\section{Resultados}
-\begin{figure}
-    \includegraphics[width=0.8\textwidth]{5.4.png} 
+\subsubsection{Tensión del filamento $U_H$}
+La tensión $U_H$ es aquella que regula la salida de electrones, tal que una mayor tensión aumenta el flujo de emisión y por tanto la corriente medida. Es por eso que es importante llegar a un punto medio entre una emisión lo suficientemente grande como para poder ver las caídas de intensidad pero sin excederse tal que se saturen las medidas, puesto que el máximo medible son 50nA, y no tan pequeñas como para que haya mucho ruido en las medidas y la corriente no sea estable. Es con estas condiciones que hemos encontrado que el intervalo útil de tensión se localiza entre los 5.2 a 5.6V, ya que a voltajes menores los mínimos de intensidad no se pueden localizar correctamente puesto que ningún electrón es capaz de atravesar la barrera de potencial para un intervalo del potencial de barrido, dándonos por tanto una corriente constante 0 para una sección completa, y a voltajes mayores llegan tantos electrones incluso en los mínimos que la medida se satura y obtenemos una corriente constante 50nA a partir de un cierto valor del potencial de aceleración.
 
+\textbf{Aquí sería conveniente poner los ejemplos de los casos con el potencial muy bajo y muy alto}
+
+\subsubsection{Potencial de frenado $U_2$ y de control $U_3$}
+La combinación de estos dos potenciales regulan la energía necesaria para que los electrones alcancen el otro extremo y sean registrados por el medidor. Idealmente, la proporción entre ellos debe ser tal que puedan llegar electrones pero suficiente como para frenarlos una vez estamos en un nivel de energía cuantizada del neón. Es por ello que la mejor relación que nosotros hallamos era dejar el potencial de control $U_3$ en la posición indicada de 6V y el potencial retardador $U_2$ entre 4 y 6V. Valores muy bajos del potencial $U_2$ causa de nuevo saturación en las medidas, mientras que potenciales muy altos exageran mucho los máximos y los mínimos tal que tomar las medidas de estos mínimos es imposible al ser nuevamente intervalos donde $I=0$.
+
+\textbf{Aquí TAMBIEN sería conveniente poner los ejemplos de los casos con el potencial muy bajo y muy alto}
+
+
+\section{Resultados}
+
+\begin{figure}[H]
+    \includegraphics[width=0.8\textwidth]{5.4.png} 
+    \centering
     \caption{Gráfica de la corriente en función del voltaje de aceleración.}
     \label{fig:grafica-5.4}
 \end{figure}
-\begin{figure}
+\begin{figure}[H]
     \includegraphics[width=0.8\textwidth]{5.4 u4.png}
+    \centering
     \caption{Gráfica de la corriente en función del voltaje de aceleración.}
     \label{fig:grafica-5.4-2}
 \end{figure}
-A continuación se presentan los resultados obtenidos, de las gráficas más significativas obtenidas experimentalmente.
-Se han seleccionado las configuraciones de las figuras~\ref{fig:grafica-5.4} y~\ref{fig:grafica-5.4-2} porque son las que mejor reflejan el comportamiento general del experimento: muestran con claridad la separación entre máximos y permiten comparar el efecto del potencial de entrada $U_2$.
-En primer lugar, se puede observar que ambas figuras presentan una distancia entre máximos correspondiente con los
+
+Se puede observar que ambas figuras presentan una distancia entre máximos correspondiente con los
 valores obtenidos teóricamente de 16,61 y 16,71 eV, y
 otro conjunto entre 18,38 y 18,72 eV para la primera energía de excitación en el neón. Se observa una sutil discrepancia respecto a estos valores, del orden de $\approx\SI{1}{eV}$, que puede deberse a la resolución del instrumento;
 en \cite{franckhertz2026} determinan que un dispositivo similar al utilizado en este experimento, de la marca
 PHYWE, tiene una resolución de \SI{1}{eV}, por lo que se puede considerar que los resultados obtenidos son consistentes con la teoría.
+También se puede ver que los primeros mínimos de la figura~\ref{fig:grafica-5.4} deben de ser descartados debido a que no se puede localizar el mínimo real ya que ningún electrón llega a sobrepasar el potencial de frenado, mientras que el último máximo de ambas figuras se debe descartar por el ser el caso contrario, donde tantos electrones pasan que la medida se satura y no es posible localizar el máximo real.
 
-A continuación se analiza por qué no todos los mínimos observados son nulos.
-En las figuras~\ref{fig:grafica-5.4} y~\ref{fig:grafica-5.4-2} puede verse
+Además, en las figuras~\ref{fig:grafica-5.4} y~\ref{fig:grafica-5.4-2} puede verse
 cómo, conforme aumenta el voltaje de aceleración, aparecen mínimos no nulos a
 pesar de mantenerse el potencial de frenado. Esto indica que existen electrones
-que no han sido frenados y conservan parte de su energía.
-
-El fenómeno se explica por la distribución de velocidades de los electrones,
+que no han sido frenados y conservan parte de su energía. El fenómeno se explica por la distribución de velocidades de los electrones,
 que en el caso del neón no se corresponde necesariamente con una distribución
 de Maxwell--Boltzmann. En el estudio de Lovisetti et al., obtenido mediante
 métodos de Montecarlo, se muestra una distribución con una cola de electrones
@@ -123,7 +133,7 @@ Esta ausencia se debe a que la sección eficaz de colisión para estas ionizacio
 por ello dominan en el experimento los dos estados con energía de excitación más baja, y solo podemos observar el promedio de estos; esto no indica que podamos descartar
 que ocurran excitaciones del segundo estado, físicamente posibles, sino que estas son tan poco frecuentes que no son significativas estadísticamente hablando.
 
-Por último, discutiremos por qué no se usa hidrógeno en esta práctica, y se debe a dos razones principales.
+El hecho de que el hidrógeno no sea una sustancia factible para esta práctica se debe a dos razones principales.
 La primera es que el hidrógeno es un gas muy reactivo y, por ende, peligroso de manejar,
 y la segunda es que el hidrógeno se encuentra en forma molecular, lo que plantea los siguientes problemas:
 \begin{enumerate}
