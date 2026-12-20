@@ -1,0 +1,327 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{babel}
+\babelprovide[import,main]{spanish}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{siunitx}
+\usepackage{float}
+\usepackage{microtype}
+\usepackage{mathpazo}
+\usepackage{hyperref}
+\sisetup{output-decimal-marker={,},per-mode=symbol}
+
+\title{Determinación de la relación carga-masa del electrón\\[0.4em]
+\large Práctica 1: Física Cuántica}
+\author{Andrés Vinuesa Espinosa\\Miguel Ángel Montero Gómez}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Se determina la relación carga-masa del electrón a partir de la trayectoria
+circular de un haz acelerado y sometido al campo magnético de bobinas de
+Helmholtz. Se comparan ajustes lineales con corriente constante y con tensión
+constante. El promedio de once estimaciones es
+$(1.913\pm0.357)\times10^{11}\,\si{C\per\kilogram}$, con una
+diferencia relativa del $8.8\,\%$ respecto al valor bibliográfico.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\section{Introducción}
+El objetivo es medir la relación entre el valor absoluto de la carga del
+electrón, $e$ ($\si{C}$), y su masa, $m_e$ ($\si{kg}$). Los electrones se
+aceleran con una tensión $U$ ($\si{V}$) y adquieren una velocidad $v$
+($\si{m\per\second}$). Al entrar perpendicularmente en un campo magnético $B$
+($\si{T}$), describen una órbita de radio $r$ ($\si{m}$). El campo de las
+bobinas se controla con la corriente $I$ ($\si{A}$).
+
+La relación se obtiene de la energía de aceleración y la fuerza magnética.
+Para estimarla se ajusta $U$ frente a $r^2$ ($\si{m\squared}$) con corriente
+fija y $r^2$ frente a $I^{-2}$ ($\si{\ampere^{-2}}$) con tensión fija. 
+
+\section{Ajustes lineales}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{regresiones_electron/corriente_fija.png}
+    \caption{Ajustes de $U$ en función de $r^2$ para corrientes fijas. Las barras
+    representan incertidumbres estándar propagadas.}
+    \label{fig:ajustes_corriente}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{regresiones_electron/tension_fija.png}
+    \caption{Ajustes de $r^2$ en función de $1/I^2$ para tensiones fijas. Las barras
+    representan incertidumbres estándar propagadas.}
+    \label{fig:ajustes_tension}
+\end{figure}
+
+\section{Obtención de las ecuaciones}
+La energía adquirida por el electrón al acelerarse con la tensión $U$ cumple
+$eU=m_ev^2/2$. En la órbita circular, la fuerza magnética es la centrípeta:
+$evB=m_ev^2/r$. Al combinar ambas expresiones se obtiene
+\begin{equation}
+    \frac{e}{m_e}=\frac{2U}{B^2r^2}.
+\end{equation}
+Para las bobinas de Helmholtz, el factor geométrico $C_B$
+($\si{T\per\ampere}$) relaciona el campo con la corriente. En su expresión,
+$N$ es el número de espiras por bobina (adimensional), $\mu_0$ es la
+permeabilidad del vacío ($\si{N\per\ampere\squared}$) y $R_c$ es el radio de
+las bobinas ($\si{m}$). Aplicando la ley de Biot--Savart al par de espiras
+de Helmholtz se obtiene\cite{griffiths2013}:
+\begin{equation}
+    B = C_B I,
+    \qquad
+    C_B = \left(\frac{4}{5}\right)^{3/2}\frac{N\mu_0}{R_c}.
+\end{equation}
+Se usaron $N=124$ y
+$\mu_0=4\pi\times10^{-7}\,\si{N\per\ampere\squared}$.
+El radio se calcula a partir del diámetro medido $d$ ($\si{m}$), como $r=d/2$.
+El fabricante especifica un radio nominal de las bobinas
+$R_c=\SI{0.150}{m}$, pero no proporciona su tolerancia o incertidumbre. Por
+ello, para la propagación se tomó $u(R_c)=0$.
+
+En el ajuste a corriente fija, $m_I$ es la pendiente ($\si{V\per\meter\squared}$)
+y $b_I$ la ordenada en el origen ($\si{V}$). A tensión fija, $m_U$ es la
+pendiente ($\si{m\squared\ampere\squared}$) y $b_U$ la ordenada
+($\si{m\squared}$). Al sustituir $B=C_BI$ se obtienen:
+\begin{equation}
+    \begin{aligned}
+        I\text{ fija}:\quad &U=m_Ir^2+b_I,
+        &\frac{e}{m_e}&=\frac{2m_I}{C_B^2I^2},\\
+        U\text{ fija}:\quad &r^2=m_UI^{-2}+b_U,
+        &\frac{e}{m_e}&=\frac{2U}{C_B^2m_U}.
+    \end{aligned}
+\end{equation}
+
+El tratamiento de las incertidumbres y la obtención de las incertidumbres
+expandidas se resumen en el Anexo~\ref{ap:incertidumbres}.
+
+\section{Resultado combinado}
+La media de las once estimaciones obtenidas en los ajustes es
+\begin{equation}
+    \boxed{\frac{e}{m_e}=
+    \left(1.913\pm0.357\right)\times10^{11}\ \si{C\per\kilogram}}.
+\end{equation}
+
+\subsection{Comparación bibliográfica}
+El valor de referencia es
+\[
+    |e|/m_e=1.75882000838\times10^{11}\,\si{C\per\kilogram}
+    \quad\text{\cite{nist2022}}.
+\]
+La diferencia relativa $\delta_{\mathrm{rel}}$ (adimensional, expresada en
+porcentaje) es
+\begin{equation}
+    \delta_{\mathrm{rel}}=
+    \frac{|1.913\times10^{11}-1.75882000838\times10^{11}|}
+    {1.75882000838\times10^{11}}\times100\%=8.8\,\%.
+\end{equation}
+El intervalo experimental
+$[1.56,\,2.27]\times10^{11}\,\si{C\per\kilogram}$ incluye el valor
+bibliográfico; por tanto, el resultado es satisfactorio dentro del rango de
+incertidumbre estimado. La incertidumbre del valor NIST es despreciable frente
+a la experimental.
+
+Las correcciones relativistas no son relevantes aquí: las energías de
+aceleración, de cientos de electronvoltios, están muy por debajo de los
+$511\,\mathrm{keV}$ de energía en reposo del electrón.
+
+La mejora más directa sería medir con más precisión el diámetro de la órbita.
+Esto es difícil porque el haz tiene una anchura finita y su borde no está
+definido con exactitud; una escala más fina o una medición óptica ayudarían a
+reducir esa contribución. Tampoco se incorporó $u(R_c)$ al no estar especificada.
+
+\section{Comparación entre condiciones}
+La tabla compara las medias de ambos métodos y sus incertidumbres expandidas.
+En cada fila, $U_{\mathrm{exp}}$ es la incertidumbre expandida de la media, en
+$\si{C\per\kilogram}$; su cálculo se detalla en el Anexo~\ref{ap:incertidumbres}.
+\begin{table}[H]
+    \centering
+    \caption{Comparación de los resultados según la magnitud fija.}
+    \label{tab:comparacion_metodos}
+    \begin{tabular}{lcc}
+        \toprule
+        Condición & Ajustes & Media $\pm U_{\mathrm{exp}}$ ($\si{C\per\kilogram}$) \\
+        \midrule
+        Corriente fija & 5 & $(1.456\pm0.447)\times10^{11}$ \\
+        Tensión fija & 6 & $(2.293\pm0.662)\times10^{11}$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Discusión}
+\subsection{Comparación de los métodos}
+La media de tensión fija supera a la de corriente fija en
+$8.37\times10^{10}\,\si{C\per\kilogram}$, un $57.5\,\%$ respecto a esta
+última. Los intervalos de incertidumbre se solapan parcialmente y ambos
+métodos reutilizan medidas, por lo que la diferencia compara procedimientos,
+no dos muestras independientes.
+
+Una posible causa es la distinta propagación de errores: el uso de $I^{-2}$
+duplica la incertidumbre relativa de $I$, mientras que el otro ajuste depende
+de $r^2$. Además, cada recta usa solo dos o tres puntos y su pendiente es
+sensible a cada medida y a los errores del eje independiente. También pueden
+influir la lectura del diámetro, la alineación y la falta de uniformidad del
+campo. Estas hipótesis no demuestran por sí solas un sesgo.
+
+\subsection{Limitaciones experimentales}
+El número de medidas por condición fue limitado por la visibilidad del haz y
+por el tamaño de la escala. Como $r\propto\sqrt{U}/I$, con tensión baja o
+corriente alta el radio podía ser demasiado pequeño para distinguir el
+círculo; con tensión alta o corriente baja, el diámetro podía superar
+$\SI{0.10}{m}$, el máximo de la escala. Esto dejó solo dos o tres puntos en
+varios ajustes.
+
+Además, el equipo no tenía una escala numérica continua: el diámetro se leía
+con una pequeña escala escalonada que cruzaba el diámetro central del haz, con
+peldaños separados $\SI{0.02}{m}$. La anchura del haz y la interpolación entre
+peldaños añaden incertidumbre a la lectura.
+
+La gran incertidumbre del ajuste a $I=\SI{1.01}{A}$ también se explica por sus
+dos únicos puntos: sus tensiones difieren en $\SI{23}{V}$, comparable con la
+incertidumbre combinada de $\SI{12.8}{V}$, lo que vuelve la pendiente sensible
+a pequeñas variaciones de lectura.
+
+También sería útil comprobar si la órbita observada es ligeramente elíptica,
+por ejemplo, debido a la falta de uniformidad del campo. En ese caso, reducir
+la trayectoria a un único diámetro circular podría sesgar el radio estimado.
+
+Como hipótesis adicional, el haz pudo desviarse ligeramente de la
+perpendicularidad respecto al campo. El efecto de esta desviación se cuantifica
+en el Apartado~\ref{sec:desviacion}.
+
+\section{Efecto de la desviación angular}
+\label{sec:desviacion}
+Sea $\theta$ el ángulo, en radianes, entre la velocidad del electrón y el
+campo magnético. Sus componentes paralela y perpendicular son
+$v_{\parallel}$ y $v_{\perp}$, ambas en $\si{m\per\second}$:
+$v_{\parallel}=v\cos\theta$ y $v_{\perp}=v\sin\theta$. Solo la componente
+perpendicular siente la fuerza magnética; la paralela permanece constante.
+La trayectoria es helicoidal, con radio $r$ y paso $p$ (distancia avanzada
+por vuelta, en metros):
+\begin{equation}
+    r=\frac{m_ev\sin\theta}{eB},
+    \qquad
+    p=\frac{2\pi m_ev\cos\theta}{eB}.
+\end{equation}
+A $\theta=\pi/2$ (90 grados) se obtiene una circunferencia ($p=0$); a
+$\theta=0$ el haz avanza en línea recta paralela a $B$, sin curvatura. Para
+los demás ángulos, $q=e/m_e$ es la relación carga-masa
+($\si{C\per\kilogram}$):
+\begin{equation}
+    q=\frac{2U\sin^2\theta}{B^2r^2}.
+\end{equation}
+
+Sea $\varepsilon$ la desviación respecto a la perpendicularidad, en radianes;
+entonces $\theta=\pi/2-\varepsilon$. Si se usa la fórmula de órbita
+perpendicular, el valor obtenido $q_{\mathrm{circ}}$ ($\si{C\per\kilogram}$)
+queda relacionado con el valor real por
+\begin{equation}
+    q_{\mathrm{circ}}=\frac{2U}{B^2r^2}=\frac{q}{\cos^2\varepsilon},
+    \qquad
+    \frac{q_{\mathrm{circ}}-q}{q}=\tan^2\varepsilon.
+\end{equation}
+Para $\varepsilon=2^\circ=\pi/90\,\si{rad}\approx3.49\times10^{-2}\,\si{rad}$,
+la sobreestimación sería aproximadamente $1.22\times10^{-3}$, es decir,
+$0.12\,\%$. Una desviación de este orden podría contribuir al resultado,
+aunque no bastaría por sí sola para explicar diferencias mucho mayores.
+
+\appendix
+\renewcommand{\thetable}{\thesection.\arabic{table}}
+\renewcommand{\theHtable}{\thesection.\arabic{table}}
+\section{Resultados individuales de los ajustes}
+\label{ap:resultados}
+\setcounter{table}{0}
+\begin{table}[H]
+    \centering
+    \caption{Resultados de las regresiones lineales.}
+    \label{tab:ajustes}
+    \small
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{llrll}
+        \toprule
+        Variable fija & Valor fijo & Número de puntos & Pendiente (unidad SI) & $e/m_e$ ($\si{C\per\kilogram}$) \\
+        \midrule
+        $I$ & $\SI{1.01}{A}$ & 2 & $(2.556\pm1.431)\times10^4\,\si{V\per\meter\squared}$ & $(9.07\pm5.23)\times10^{10}$ \\
+        $I$ & $\SI{1.41}{A}$ & 3 & $(9.833\pm1.419)\times10^4\,\si{V\per\meter\squared}$ & $(1.790\pm0.326)\times10^{11}$ \\
+        $I$ & $\SI{1.50}{A}$ & 2 & $(9.667\pm1.670)\times10^4\,\si{V\per\meter\squared}$ & $(1.555\pm0.316)\times10^{11}$ \\
+        $I$ & $\SI{1.62}{A}$ & 2 & $(1.100\pm0.203)\times10^5\,\si{V\per\meter\squared}$ & $(1.517\pm0.319)\times10^{11}$ \\
+        $I$ & $\SI{1.75}{A}$ & 2 & $(1.279\pm0.180)\times10^5\,\si{V\per\meter\squared}$ & $(1.511\pm0.259)\times10^{11}$ \\
+        $U$ & $\SI{159}{V}$ & 2 & $(2.447\pm0.531)\times10^{-3}\,\si{m\squared\ampere\squared}$ & $(2.352\pm0.528)\times10^{11}$ \\
+        $U$ & $\SI{170}{V}$ & 3 & $(2.552\pm0.534)\times10^{-3}\,\si{m\squared\ampere\squared}$ & $(2.411\pm0.521)\times10^{11}$ \\
+        $U$ & $\SI{192}{V}$ & 3 & $(3.078\pm0.597)\times10^{-3}\,\si{m\squared\ampere\squared}$ & $(2.258\pm0.451)\times10^{11}$ \\
+        $U$ & $\SI{228}{V}$ & 2 & $(3.703\pm1.262)\times10^{-3}\,\si{m\squared\ampere\squared}$ & $(2.229\pm0.765)\times10^{11}$ \\
+        $U$ & $\SI{255}{V}$ & 2 & $(4.203\pm1.389)\times10^{-3}\,\si{m\squared\ampere\squared}$ & $(2.196\pm0.731)\times10^{11}$ \\
+        $U$ & $\SI{277}{V}$ & 2 & $(4.335\pm1.338)\times10^{-3}\,\si{m\squared\ampere\squared}$ & $(2.313\pm0.719)\times10^{11}$ \\
+        \bottomrule
+    \end{tabular}%
+    }
+\end{table}
+
+\section{Incertidumbres y grados de libertad}
+\label{ap:incertidumbres}
+La notación $u(x)$ representa la incertidumbre estándar de una magnitud $x$ y
+se expresa en las mismas unidades SI que $x$. Se usaron
+$u(U)=0.007U+\SI{8}{V}$, $u(I)=0.02I+\SI{0.05}{A}$ y
+$u(d)=\SI{0.001}{m}$. Las incertidumbres de las magnitudes derivadas y de las
+pendientes se calcularon por propagación de primer orden. Con $u(R_c)=0$,
+$u(B)/B=u(I)/I$ y $u(r)=u(d)/2$. Se define $q=e/m_e$ como la relación
+carga-masa, en $\si{C\per\kilogram}$; para $q=2U/(B^2r^2)$:
+\begin{equation}
+    u(q)=q\sqrt{\left(\frac{u(U)}{U}\right)^2+
+    4\left(\frac{u(B)}{B}\right)^2+
+    4\left(\frac{u(r)}{r}\right)^2}.
+\end{equation}
+Las series a corriente fija y a tensión fija se consideran modalidades
+experimentales separadas; para cada una, $n$ cuenta las estimaciones de sus
+distintos ajustes. El resultado combinado reúne las once estimaciones de
+$e/m_e$ obtenidas en la misma campaña experimental. Bajo esta convención, se
+toma $\nu=n-1$ y se aplica Student al intervalo bilateral del $95\,\%$.
+La incertidumbre estándar combinada $u_c$ se propagó desde las magnitudes
+independientes, conservando las correlaciones entre resultados que comparten
+medidas. Así, la propagación incluye las dependencias de los datos, mientras
+que el factor de Student refleja el número de estimaciones considerado en cada
+media. Se usa
+$U_{\mathrm{exp}}=U_{95}=t_{0.975,\nu}\,u_c$, donde $u_c$ es la incertidumbre estándar
+combinada de la media ($\si{C\per\kilogram}$), $\nu$ son los grados de
+libertad (adimensionales) y $t_{0.975,\nu}$ es el valor crítico de Student
+(adimensional). Los factores de Student se aplican solo a las medias finales;
+las barras de las gráficas y los resultados de cada ajuste conservan sus
+incertidumbres estándar. En la tabla, $n$ es el número de estimaciones
+promediadas (adimensional).
+\begin{table}[H]
+    \setcounter{table}{0}
+    \centering
+    \caption{Factores de Student y grados de libertad usados.}
+    \label{tab:student}
+    \begin{tabular}{lccc}
+        \toprule
+        Resultado & $n$ & $\nu=n-1$ & $t_{0.975,\nu}$ \\
+        \midrule
+        Combinado & 11 & 10 & 2.228 \\
+        Corriente fija & 5 & 4 & 2.776 \\
+        Tensión fija & 6 & 5 & 2.571 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{nist2022}
+National Institute of Standards and Technology,
+\textit{CODATA Value: electron charge to mass quotient}, CODATA 2022.
+Disponible en: \url{https://physics.nist.gov/cgi-bin/cuu/Value?esme}.
+\bibitem{griffiths2013}
+D. J. Griffiths,
+\textit{Introduction to Electrodynamics}, 4.ª ed., Pearson, 2013,
+cap. 5 (ley de Biot--Savart).
+\end{thebibliography}
+
+\end{document}
