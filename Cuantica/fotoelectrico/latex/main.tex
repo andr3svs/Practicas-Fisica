@@ -26,27 +26,27 @@ Haciendo uso de la energía propia de un fotón y una red de difracción, el obj
 \end{abstract}
 
 \section{Fundamento teórico}
-Para llevar acabo esta experiecia hacemos uso de la energía asociada a los fotones y de la energía de extracción necesaria para liberar un electrón de la placa de incidencia.
+Para llevar a cabo esta experiencia hacemos uso de la energía asociada a los fotones y de la energía de extracción necesaria para liberar un electrón de la placa de incidencia.
 
 Cualquier fotón lleva asociado con él una energía que depende de su frecuencia y por ende también de su longitud de onda, tal que
 \begin{equation}
     E=h\nu=h\frac{1}{T}=h\frac{c}{\lambda},
 \end{equation}
-donde $h$ es la constante de Plank, $c$ la velocidad de la luz, $\nu$ y $\lambda$ la frecuencia y la longitud de onda del fotón en aire respectivamente. A la hora de hacer los cálculos, realizaremos la aproximación $n_{Vacío}=n_{Aire}$.
+donde $h$ es la constante de Planck, $c$ la velocidad de la luz, $\nu$ y $\lambda$ la frecuencia y la longitud de onda del fotón en aire respectivamente. A la hora de hacer los cálculos, realizaremos la aproximación $n_{Vacío}=n_{Aire}$.
 
 Además, extraer un electrón de la placa de incidencia requiere de una energía $W_0$ propia del material de la placa, por lo que si un fotón incide sobre esta y le transfiere toda su energía al electrón podemos expresar la suma de energías como
 \begin{equation}
     E_\nu=W_0+E_e,
 \end{equation}
-donde $E_e$ es la energía restante que le queda al electrón, que se transforma en energía cinética. Así, si lo que quisiesemos es que ningún electrón saliese con velocidad de la placa, tendríamos que situar un potencial $V_0$ en el montaje de forma que
+donde $E_e$ es la energía restante que le queda al electrón, que se transforma en energía cinética. Así, si lo que quisiésemos es que ningún electrón saliese con velocidad de la placa, tendríamos que situar un potencial $V_0$ en el montaje de forma que
 \begin{equation}
-    E_e=T+V=0\iff V=T=E_\nu-W_0,
+    E_e=T+V=0 \implies V_0\cdot e=E_\nu-W_0,
 \end{equation}
-donde $V=e\cdot V_0$, siendo $e$ la carga del electrón. Así, lo que obtenemos es que el potencial de frenado necesario para detener totalmente el traspaso de electrones para un cierto fotón se obtiene analíticamente tal que
+donde $e$ es la carga del electrón. Así, lo que obtenemos es que el potencial de frenado necesario para detener totalmente el traspaso de electrones para un cierto fotón se obtiene analíticamente tal que
 \begin{equation}\label{eq:PotFren}
     V_0=\frac{hc}{e\cdot\lambda}-\frac{W_0}{e}.
 \end{equation}
-Viendo por tanto esta fórmula, lo que se puede concluir teóricamente es que este potencial de frenado dependerá únicamente de la longitud de onda del fotón en cuanto a su crecimiento y el único efecto que tendrá la energía de extracción será en determinar la longitud de onda umbral a la que podrá ocurrir efecto fotoeléctrico, dándonos una expresión para la frecuencia mínima a la que ocurre el efecto, denominada frencuencia umbral, tal que
+Viendo por tanto esta fórmula, lo que se puede concluir teóricamente es que este potencial de frenado dependerá únicamente de la longitud de onda del fotón en cuanto a su crecimiento y el único efecto que tendrá la energía de extracción será en determinar la longitud de onda umbral a la que podrá ocurrir efecto fotoeléctrico, dándonos una expresión para la frecuencia mínima a la que ocurre el efecto, denominada frecuencia umbral, tal que
 \begin{equation}
     \nu_0=\frac{W_0}{h}.
 \end{equation}
@@ -68,65 +68,96 @@ La toma de medidas se empieza a realizar una vez la fuente de la lámpara es enc
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.5\linewidth]{VoltFE.png}
-    \caption{Volaje medido en función de la frecuencia.}
+    \caption{voltaje medido en función de la frecuencia, siendo la recta azul de mayor intensidad (T=1) hasta la verde de menor intensidad (T=0,2), con la recta roja siendo de la difracción de orden 2.}
     \label{fig:VoltFrenReal}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.5\linewidth]{VoltFitFE.png}
-    \caption{Voltaje estimado en función de la frecuencia a partir de las medidas realizadas.}
+    \caption{Voltaje estimado en función de la frecuencia a partir de las medidas realizadas, siendo la recta azul de mayor intensidad (T=1) hasta la verde de menor intensidad (T=0.2), con la recta roja siendo de la difracción de orden 2.}
     \label{fig:VoltFrenAj}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.5\linewidth]{TiempoFE.png}
-    \caption{Tiempo de estabilización medido en función de la frecuencia.}
+    \caption{Tiempo de estabilización medido en función de la frecuencia, siendo la recta azul de mayor intensidad (T=1) hasta la verde de menor intensidad (T=0.2), con la recta roja siendo de la difracción de orden 2.}
     \label{fig:TiempEstReal}
 \end{figure}
 
 \begin{table}[H]
 \centering
-\begin{tabular}{|c|c|c|c|c|c|}
-\hline
-Intensidad            & $a$ [(J$\cdot$s)/C]                  & $b$ [J/C]      & h [J$\cdot$s]                   & $\nu_0$ [s$^{-1}$]            & W [J]                   \\ \hline
-100\%                 & $4.27\cdot10^{-15}$ & -1.474 & $6.84\cdot10^{-34}$ & $3.45\cdot10^{14}$ & $2.36\cdot10^{-19}$ \\ \hline
-80\%                  & $3.99\cdot10^{-15}$ & -1.317 & $6.38\cdot10^{-34}$ & $3.30\cdot10^{14}$ & $2.11\cdot10^{-19}$ \\ \hline
-60\%                  & $3.99\cdot10^{-15}$ & -1.317 & $6.40\cdot10^{-34}$ & $3.30\cdot10^{14}$ & $2.11\cdot10^{-19}$ \\ \hline
-40\%                  & $3.93\cdot10^{-15}$ & -1.266 & $6.29\cdot10^{-34}$ & $3.22\cdot10^{14}$ & $2.03\cdot10^{-19}$ \\ \hline
-20\%                  & $5.57\cdot10^{-15}$ & -1.01  & $5.72\cdot10^{-34}$ & $2.83\cdot10^{14}$ & $1.62\cdot10^{-19}$ \\ \hline
-100\% (Segundo Orden) & $3.08\cdot10^{-15}$ & -0.571 & $4.93\cdot10^{-34}$ & $1.86\cdot10^{14}$ & $9.15\cdot10^{-20}$ \\ \hline
+\begin{tabular}{lcc}
+\toprule
+Intensidad & $a$ [\si{\joule\cdot\second\per\coulomb}] & $b$ [\si{\joule\per\coulomb}] \\
+\midrule
+100\,\%                 & $(4{,}27 \pm 0{,}09)\cdot 10^{-15}$ & $-1{,}47 \pm 0{,}06$ \\
+80\,\%                  & $(3{,}99 \pm 0{,}09)\cdot 10^{-15}$ & $-1{,}32 \pm 0{,}06$ \\
+60\,\%                  & $(3{,}99 \pm 0{,}09)\cdot 10^{-15}$ & $-1{,}32 \pm 0{,}06$ \\
+40\,\%                  & $(3{,}93 \pm 0{,}09)\cdot 10^{-15}$ & $-1{,}27 \pm 0{,}06$ \\
+20\,\%                  & $(3{,}57 \pm 0{,}09)\cdot 10^{-15}$ & $-1{,}01 \pm 0{,}06$ \\
+100\,\% (Segundo orden) & $(3{,}08 \pm 0{,}10)\cdot 10^{-15}$ & $-0{,}57 \pm 0{,}06$ \\
+\bottomrule
 \end{tabular}
-\caption{Resultados obtenidos para cada intensidad. $a$ y $b$ se corresponden con la pendiente y la ordenada en el origen de la ecuación del potencial de frenado \ref{eq:PotFren}.}
+\caption{Resultados obtenidos para el ajuste lineal de cada intensidad. $a$ y $b$ corresponden a la pendiente y a la ordenada en el origen de la ecuación del potencial de frenado \eqref{eq:PotFren}.}
+\label{tab:ajustes}
 \end{table}
-
-Comparando el resultado de la constante de Planck real, $h=6.63\cdot10^{-34}$ con el obtenido teóricamente, podemos observar que para la mayoría de casos el valor obtenido es razonable, estando dentro de los parámetros aceptables de un error relativo inferior al 30\%.
 
 \begin{table}[H]
 \centering
-\begin{tabular}{|c|}
-\hline
-$\Delta h$ {[}\%{]} \\ \hline
-3.18                \\ \hline
-3.64                \\ \hline
-3.38                \\ \hline
-5.07                \\ \hline
-13.70               \\ \hline
-25.53               \\ \hline
+\begin{tabular}{lccc}
+\toprule
+Intensidad & $h$ [\si{\joule\cdot\second}] & $\nu_0$ [\si{\per\second}] & $W_0$ [\si{\joule}] \\
+\midrule
+100\,\%                 & $(6{,}84 \pm 0{,}15)\cdot 10^{-34}$ & $(3{,}45 \pm 0{,}14)\cdot 10^{14}$ & $(2{,}36 \pm 0{,}09)\cdot 10^{-19}$ \\
+80\,\%                  & $(6{,}38 \pm 0{,}14)\cdot 10^{-34}$ & $(3{,}30 \pm 0{,}14)\cdot 10^{14}$ & $(2{,}11 \pm 0{,}09)\cdot 10^{-19}$ \\
+60\,\%                  & $(6{,}40 \pm 0{,}14)\cdot 10^{-34}$ & $(3{,}30 \pm 0{,}14)\cdot 10^{14}$ & $(2{,}11 \pm 0{,}09)\cdot 10^{-19}$ \\
+40\,\%                  & $(6{,}29 \pm 0{,}14)\cdot 10^{-34}$ & $(3{,}22 \pm 0{,}14)\cdot 10^{14}$ & $(2{,}03 \pm 0{,}09)\cdot 10^{-19}$ \\
+20\,\%                  & $(5{,}72 \pm 0{,}15)\cdot 10^{-34}$ & $(2{,}83 \pm 0{,}14)\cdot 10^{14}$ & $(1{,}62 \pm 0{,}09)\cdot 10^{-19}$ \\
+100\,\% (Segundo orden) & $(4{,}93 \pm 0{,}15)\cdot 10^{-34}$ & $(1{,}86 \pm 0{,}15)\cdot 10^{14}$ & $(9{,}2 \pm 1{,}0)\cdot 10^{-20}$ \\
+\bottomrule
 \end{tabular}
+\caption{Valores experimentales de la constante de Planck ($h$), la frecuencia umbral ($\nu_0$) y la función de trabajo ($W_0$) obtenidos para cada intensidad.}
+\label{tab:resultados}
 \end{table}
 
-En cuanto a la frecuencia umbral, no podemos compararla con el valor teórico puesto que varía en función del material con el que trabajemos. Sin embargo, lo que sí sabemos es que teóricamente debería ser una constante para este material, y aunque para la mayoría sí lo son, podemos ver que con la reducción de intensidad el valor calculado también disminuye, al igual que para el segundo orden, que es considerablemente menor que el resto de valores. Por tanto, podemos apreciar esa misma tendencia para el potencial de frenado, puesto que depende directamente de la frecuencia umbral.
+Comparando el resultado de la constante de Planck real, $h=6.63\cdot10^{-34}$ con el obtenido experimentalmente, podemos observar que para la mayoría de casos el valor obtenido es razonable, estando dentro de los parámetros aceptables de un error relativo inferior al 30\%.
 
-Se puede apreciar de nuestros datos \ref{fig:VoltFrenReal} que el potencial de frenado sigue una tendencia aproximadamente constante para tanto las diferentes intensidades como para el segundo orden de difracción. Sin embargo, a la hora de realizar el ajuste, lo que podemos comprobar es que las frecuencias umbrales obtenidas, que teóricamente deberían ser la misma, difieren en cantidades considerables \ref{fig:VoltFrenAj}. Esto se puede deber a diversos motivos, siendo el principal que nuestra muestra de datos es demasiado escasa como para poder realizar esta extrapolación de forma acertada y por ende obteniendo datos que no coinciden con la teoría, y también el hecho de que los electrones en la célula fotoeléctrica tienen una distribución de energía térmica que ensancha la función de trabajo y por tanto nos da distintos valores que al ajustar dan como resultado distintas pendientes \cite{FrecUmbral}.
+\begin{table}[H]
+\centering
+\begin{tabular}{lc}
+\toprule
+Intensidad & Error relativo $\Delta h$ [\%] \\
+\midrule
+100\,\%                 & $3{,}2$  \\
+80\,\%                  & $3{,}6$  \\
+60\,\%                  & $3{,}4$  \\
+40\,\%                  & $5{,}1$  \\
+20\,\%                  & $13{,}7$ \\
+100\,\% (Segundo orden) & $25{,}5$ \\
+\bottomrule
+\end{tabular}
+\caption{Error relativo porcentual de la constante de Planck experimental respecto al valor tabulado ($h = 6{,}63\cdot 10^{-34}\ \si{\joule\cdot\second}$).}
+\label{tab:error_h}
+\end{table}
 
-En cuanto al tiempo de estabilización, se puede apreciar que aumenta conforme la intensidad disminuye. Puesto que el efecto fotoeléctrico sucede instantáneamente una vez inciden fotones con energía suficiente como para poder separar electrones de la placa de incidencia y hemos mencionado anteriormente y visto que la intensidad no juega un papel en este efecto, atribuimos esta variación del tiempo de estabilización a la propia medida del voltaje asumiendo que nuestro voltímetro utiliza un capacitor para realizarla, así debiendo cumplir que el voltaje captado por el voltímetro es igual a $V=V_0\left(1-e^{-t/\tau}\right),\tau=RC$, donde la capacitancia $C$ depende de la corriente entre las placas y por ende también de la intensidad.
+En cuanto a la frecuencia umbral, no podemos compararla con el valor teórico puesto que varía en función del material con el que trabajemos. Sin embargo, lo que sí sabemos es que teóricamente debería ser una constante para este material, y aunque para la mayoría sí lo son, podemos ver que con la reducción de intensidad el valor calculado también disminuye, al igual que para el segundo orden, que es considerablemente menor que el resto de valores.
+
+Se puede apreciar de nuestros datos \ref{fig:VoltFrenReal} que el potencial de frenado sigue una tendencia aproximadamente constante para tanto las diferentes intensidades como para el segundo orden de difracción. Sin embargo, a la hora de realizar el ajuste, lo que podemos comprobar es que las frecuencias umbrales obtenidas, que teóricamente deberían ser la misma, difieren en cantidades considerables \ref{fig:VoltFrenAj}. Esto se puede deber a diversos motivos, siendo el principal que nuestra muestra de datos es demasiado escasa como para poder realizar esta extrapolación de forma acertada y por ende obteniendo datos que no concuerdan con el modelo teórico, y también el hecho de que los electrones en la célula fotoeléctrica tienen una distribución de energía térmica que ensancha la función de trabajo y por tanto nos da distintos valores que al ajustar dan como resultado distintas pendientes \cite{FrecUmbral}.
+
+En cuanto al tiempo de estabilización, se puede apreciar que aumenta conforme la intensidad disminuye. Puesto que el efecto fotoeléctrico sucede instantáneamente una vez inciden fotones con energía suficiente como para poder separar electrones de la placa de incidencia y hemos mencionado anteriormente y visto que la intensidad no juega un papel en este efecto, atribuimos esta variación del tiempo de estabilización a la propia medida del voltaje asumiendo que nuestro voltímetro utiliza un capacitor para realizarla, así debiendo cumplir que el voltaje captado por el voltímetro es igual a $V=V_0\left(1-e^{-t/\tau}\right),\tau=RC$, como $I_0=\frac{V_0}{R}$ a menor fotocorriente, mayor constante de tiempo. 
 Esto también puede explicar porqué en segundo orden los tiempos de estabilización son generalmente mayores, puesto que al estar observando una difracción de la luz de mayor orden la intensidad asociada a cada longitud de onda es menor.
 
-En cuanto a una dependencia con la frencuencia, no parece haber ninguna clara puesto que los valores de tiempo obtenidos para ciertas intensidades sufren comportamientos distintos a los obtenidos para otras, pudiendose apreciar en algunas un incremento en los extremos mientras que para otras una disminución.
+En cuanto a una dependencia con la frecuencia, no parece haber ninguna clara puesto que los valores de tiempo obtenidos para ciertas intensidades sufren comportamientos distintos a los obtenidos para otras, pudiendose apreciar en algunas un incremento en los extremos mientras que para otras una disminución.
 
-El potencial de frenado obtenido tanto para la radiación verde como para la amarilla sin situar ningún filtro era considerablemente más elevado de lo esperado. La justificación de esto es primordialmente la presencia de luz azul parásita, que al tener una mayor frecuencia se le atribuye un mayor potencial de frenado y por ende nos altera completamente la medida. En este caso el problema era el mal funcionamiento del filtro verde, puesto que en primer orden este efecto también se daba. A lo que hemos atribuido que el filtro verde no resuelva la discrepancia es que, asumiendo que el filtro es un diseño de antireflejo multicapa, tiene una dependencia con el ángulo de incidencia de la luz y, por ende, a ciertos ángulos permite pasar longitudes de onda para las que el filtro no está pensado. Por ello, y como se podía ver en la práctica, lo más probable es que a este orden de difracción la luz comenzase a alterar su patrón de difracción de tal forma que la incidencia de la luz verde no fuese normal tal que menos luz verde puduiese atravesar el filtro, y una mayor cantidad de luz parásita azul con incidencia no normal se hiciese paso y alterase por tanto la medida del voltaje, hipótesis que tienen sentido considerando que el potencial de la luz verde que observamos no supera al de la luz azul, dando a entender que es más bien una mezcla entre ambas.
+El potencial de frenado obtenido tanto para la radiación verde como para la amarilla sin situar ningún filtro era considerablemente más elevado de lo esperado. La justificación de esto es primordialmente la presencia de luz azul parásita, que al tener una mayor frecuencia se le atribuye un mayor potencial de frenado y por ende nos altera completamente la medida. En este caso el problema era el mal funcionamiento del filtro verde, puesto que en primer orden este efecto también se daba. A lo que hemos atribuido que el filtro verde no resuelva la discrepancia es que, asumiendo que el filtro es un diseño de antirreflejo multicapa, tiene una dependencia con el ángulo de incidencia de la luz y, por ende, a ciertos ángulos permite pasar longitudes de onda para las que el filtro no está pensado. 
+Por ello, y como se podía ver en la práctica, lo más probable es que a este orden de difracción la luz comenzase a alterar su patrón de difracción de tal forma que la incidencia de la luz verde no fuese normal, provocando que menos luz verde pudiese atravesar el filtro, y una mayor cantidad de luz parásita azul con incidencia no normal se hiciese paso, alterando la medida, hipótesis plausible ya que el potencial de la luz verde que observamos no supera al de la luz azul, pudiendose tratar en realidad de una mezcla.
+
+\section{Conclusiones}
+Los resultados que obtenemos se ajustan al modelo teórico, dando valores para la constante de Planck con una incertidumbre baja, la cual no explica las discrepancias con los valores tabulados,  y un error en el mismo orden de magnitud. Además, se ve que en las medidas realizadas concuerda con el modelo teórico, que predice que este efecto es independiente de la intensidad.
+ 
+Sin embargo, las limitaciones del experimento se han visto en la extrapolación para obtener la frecuencia umbral y la función de trabajo del cátodo, puesto que la falta de datos para frecuencias más bajas alteran el comportamiento teórico y lo que reflejan es una dependencia con la intensidad que con una mayor cantidad de medidas podría verse corregida. Además, se concluye que la presencia de luces parásito alteran considerablemente las medidas, hasta tal punto que no nos es posible realizar el estudio de las intensidades para órdenes de difracción superiores a 1 debido a que los filtros dejan de funcionar correctamente y no impiden lo suficiente el paso de la luz azul.
 
 \bibliographystyle{unsrt}
 \bibliography{biblio}
